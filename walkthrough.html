@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Violet's Question-by-Question Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8EC;
+    --paper: #FFFEF7;
+    --ink: #2C2416;
+    --berry: #D7456E;
+    --berry-deep: #A8294D;
+    --tangerine: #F58A3D;
+    --sun: #FFD23F;
+    --mint: #4FB286;
+    --sky: #5DA9E9;
+    --plum: #6B4E8B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(255, 210, 63, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(93, 169, 233, 0.08) 0%, transparent 40%);
+  }
+
+  .hero {
+    text-align: center;
+    padding: 50px 24px 36px;
+    background: linear-gradient(135deg, var(--plum) 0%, var(--berry) 50%, var(--tangerine) 100%);
+    color: white;
+    border-bottom: 4px solid var(--ink);
+  }
+
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.95;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(32px, 5.5vw, 56px);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero p {
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.95;
+    font-weight: 600;
+  }
+
+  .session-banner {
+    background: var(--ink);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 32px 0 24px;
+    border-radius: 12px;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .question {
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0 var(--ink);
+    scroll-margin-top: 16px;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .q-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: white;
+    background: var(--berry);
+    min-width: 52px;
+    height: 52px;
+    padding: 0 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2.5px solid var(--ink);
+    line-height: 1;
+  }
+
+  .q-num.geom { background: var(--mint); }
+  .q-num.frac { background: var(--berry); }
+  .q-num.num { background: var(--sky); }
+  .q-num.word { background: var(--tangerine); }
+  .q-num.alg { background: var(--plum); }
+  .q-num.data { background: var(--berry-deep); }
+  .q-num.meas { background: #B8860B; }
+
+  .q-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--berry-deep);
+    margin-bottom: 4px;
+  }
+
+  .q-prompt {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .q-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px dashed rgba(44, 36, 22, 0.25);
+  }
+
+  .step {
+    margin: 8px 0;
+    padding-left: 8px;
+  }
+
+  .answer {
+    margin-top: 14px;
+    background: var(--sun);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .answer::before {
+    content: "✅ ";
+    margin-right: 4px;
+  }
+
+  .math {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    background: white;
+    padding: 1px 7px;
+    border-radius: 5px;
+    border: 1.5px solid var(--ink);
+    display: inline-block;
+    margin: 1px 2px;
+    font-size: 15px;
+  }
+
+  strong { color: var(--berry-deep); font-weight: 800; }
+
+  .tip {
+    background: #EDFAF3;
+    border-left: 3px solid var(--mint);
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .tip-label {
+    font-weight: 800;
+    color: var(--mint);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin-bottom: 4px; }
+
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-weight: 700;
+    color: var(--berry-deep);
+  }
+
+  .quick-nav {
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 32px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .quick-nav h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--berry-deep);
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 6px;
+  }
+
+  .nav-grid a {
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+
+  .nav-grid a:hover {
+    background: var(--sun);
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Practice Test 1 · Question by Question</div>
+  <h1>Walkthrough Q1–44</h1>
+  <p>Every question on the test, in order, with the full solution and a tip. Sit with the test paper and follow along!</p>
+</div>
+
+<div class="container">
+
+<nav class="quick-nav">
+  <h3>Jump to a Question</h3>
+  <div class="nav-grid">
+    <a href="#q1">1</a><a href="#q2">2</a><a href="#q3">3</a><a href="#q4">4</a><a href="#q5">5</a>
+    <a href="#q6">6</a><a href="#q7">7</a><a href="#q8">8</a><a href="#q9">9</a><a href="#q10">10</a>
+    <a href="#q11">11</a><a href="#q12">12</a><a href="#q13">13</a><a href="#q14">14</a><a href="#q15">15</a>
+    <a href="#q16">16</a><a href="#q17">17</a><a href="#q18">18</a><a href="#q19">19</a><a href="#q20">20</a>
+    <a href="#q21">21</a><a href="#q22">22</a><a href="#q23">23</a><a href="#q24">24</a><a href="#q25">25</a>
+    <a href="#q26">26</a><a href="#q27">27</a><a href="#q28">28</a><a href="#q29">29</a><a href="#q30">30</a>
+    <a href="#q31">31</a><a href="#q32">32</a><a href="#q33">33</a><a href="#q34">34</a><a href="#q35">35</a>
+    <a href="#q36">36</a><a href="#q37">37</a><a href="#q38">38</a><a href="#q39">39</a><a href="#q40">40</a>
+    <a href="#q41">41</a><a href="#q42">42</a><a href="#q43">43</a><a href="#q44">44</a>
+  </div>
+</nav>
+
+<div class="session-banner">Session 1 · Questions 1–30</div>
+
+<!-- Q1 -->
+<section class="question" id="q1">
+  <div class="q-header">
+    <div class="q-num num">1</div>
+    <div>
+      <div class="q-tag">Division · Remainders</div>
+      <div class="q-prompt">Olivia: 18, Mason: 24, Nia: 63, Eric: 75 marbles. Sorted into groups of 9. Who has marbles LEFT OVER?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Divide each by 9:</div>
+    <ul>
+      <li>Olivia: 18 ÷ 9 = 2 (no leftovers)</li>
+      <li>Mason: 24 ÷ 9 = 2 R 6 ✋ leftovers!</li>
+      <li>Nia: 63 ÷ 9 = 7 (no leftovers)</li>
+      <li>Eric: 75 ÷ 9 = 8 R 3 ✋ leftovers!</li>
+    </ul>
+    <div class="answer">B — Mason and Eric</div>
+  </div>
+</section>
+
+<!-- Q2 -->
+<section class="question" id="q2">
+  <div class="q-header">
+    <div class="q-num data">2</div>
+    <div>
+      <div class="q-tag">Line Plots · Adding Fractions</div>
+      <div class="q-prompt">Tai chi line plot: 1 X at 1/4, 2 Xs at 2/4, 2 Xs at 3/4. Total hours?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Add up every X with its value:</div>
+    <div class="step"><span class="math">1/4 + 2/4 + 2/4 + 3/4 + 3/4</span></div>
+    <div class="step">= <span class="math">11/4</span> hours</div>
+    <div class="answer">C — 11/4 hours</div>
+  </div>
+</section>
+
+<!-- Q3 -->
+<section class="question" id="q3">
+  <div class="q-header">
+    <div class="q-num meas">3</div>
+    <div>
+      <div class="q-tag">Area & Perimeter</div>
+      <div class="q-prompt">Poster: area = 6 sq ft, length = 3 ft. Perimeter?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Find the width: 6 ÷ 3 = <strong>2 ft</strong></div>
+    <div class="step">Perimeter = 3 + 2 + 3 + 2 = <strong>10 ft</strong></div>
+    <div class="answer">C — 10 feet</div>
+    <div class="tip"><div class="tip-label">★ Tip</div>Area uses ×, perimeter uses +. Don't mix them up!</div>
+  </div>
+</section>
+
+<!-- Q4 -->
+<section class="question" id="q4">
+  <div class="q-header">
+    <div class="q-num word">4</div>
+    <div>
+      <div class="q-tag">Division · Round UP</div>
+      <div class="q-prompt">32 students + 6 adults = 38 people. Vans hold 8 each. Fewest vans?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">38 ÷ 8 = 4 R 6</div>
+    <div class="step">You can't leave 6 people behind — you need ONE more van for them.</div>
+    <div class="step">4 + 1 = <strong>5 vans</strong></div>
+    <div class="answer">B — 5</div>
+  </div>
+</section>
+
+<!-- Q5 -->
+<section class="question" id="q5">
+  <div class="q-header">
+    <div class="q-num geom">5</div>
+    <div>
+      <div class="q-tag">Quadrilaterals</div>
+      <div class="q-prompt">Four shapes: tilted square (1), rectangle (2), rectangle (3), parallelogram (4). Are figures 2 and 3 the only rectangles?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Figure 1 looks like a "diamond" but it's actually a SQUARE turned 45°.</div>
+    <div class="step">A square IS a rectangle (4 right angles, opposite sides equal).</div>
+    <div class="answer">B — No, Figure 1 is also a rectangle</div>
+  </div>
+</section>
+
+<!-- Q6 -->
+<section class="question" id="q6">
+  <div class="q-header">
+    <div class="q-num num">6</div>
+    <div>
+      <div class="q-tag">Multi-digit Multiplication</div>
+      <div class="q-prompt">28 packs × 12 tortillas per pack = ?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Break it up: 28 × 12 = (28 × 10) + (28 × 2)</div>
+    <div class="step">= 280 + 56 = <strong>336</strong></div>
+    <div class="answer">D — 336 tortillas</div>
+  </div>
+</section>
+
+<!-- Q7 -->
+<section class="question" id="q7">
+  <div class="q-header">
+    <div class="q-num frac">7</div>
+    <div>
+      <div class="q-tag">Mixed Numbers</div>
+      <div class="q-prompt">Which expression equals 3 4/5?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">3 4/5 means "3 wholes plus 4 fifths."</div>
+    <div class="step">3 wholes = 1 + 1 + 1 (or 5/5 + 5/5 + 5/5)</div>
+    <div class="step">Then add 4/5 = 1/5 + 1/5 + 1/5 + 1/5</div>
+    <div class="step">So: <span class="math">5/5 + 5/5 + 5/5 + 1/5 + 1/5 + 1/5 + 1/5</span></div>
+    <div class="answer">D — 5/5 + 5/5 + 5/5 + 1/5 + 1/5 + 1/5 + 1/5</div>
+  </div>
+</section>
+
+<!-- Q8 -->
+<section class="question" id="q8">
+  <div class="q-header">
+    <div class="q-num frac">8</div>
+    <div>
+      <div class="q-tag">Fraction × Whole Number</div>
+      <div class="q-prompt">Another way to show 7 × 1/6?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">7 × 1/6 = 1/6 added 7 times = <strong>7/6</strong></div>
+    <div class="step">(Multiply the top by 7, keep the bottom the same.)</div>
+    <div class="answer">C — 7/6</div>
+  </div>
+</section>
+
+<!-- Q9 -->
+<section class="question" id="q9">
+  <div class="q-header">
+    <div class="q-num data">9</div>
+    <div>
+      <div class="q-tag">Line Plots</div>
+      <div class="q-prompt">Which line plot correctly shows the four nail lengths?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Measure each nail with the ruler in the picture.</div>
+    <div class="step">Place ONE X above the matching length on the line plot.</div>
+    <div class="step">Total Xs = 4 (one per nail). Match to the picture.</div>
+    <div class="answer">Look for the plot with exactly 4 Xs at the right spots</div>
+    <div class="tip"><div class="tip-label">★ Tip</div>Count the Xs first — if there aren't 4 total, eliminate that choice!</div>
+  </div>
+</section>
+
+<!-- Q10 -->
+<section class="question" id="q10">
+  <div class="q-header">
+    <div class="q-num word">10</div>
+    <div>
+      <div class="q-tag">Multi-Step Word Problem</div>
+      <div class="q-prompt">Michael: $27 errands. Earned $12 LESS washing windows. Earned 3× washing money walking dogs. Dogs $?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <ol>
+      <li>Errands = $27</li>
+      <li>Windows = $27 − $12 = <strong>$15</strong></li>
+      <li>Dogs = 3 × $15 = <strong>$45</strong></li>
+    </ol>
+    <div class="answer">D — $45</div>
+  </div>
+</section>
+
+<!-- Q11 -->
+<section class="question" id="q11">
+  <div class="q-header">
+    <div class="q-num geom">11</div>
+    <div>
+      <div class="q-tag">Quadrilaterals</div>
+      <div class="q-prompt">Five shapes shown (tilted square, parallelogram, rectangle, square, parallelogram). Which word describes ALL FIVE?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Square ✓, parallelogram ✓, rectangle ✓ — but not all are squares or rhombuses or rectangles.</div>
+    <div class="step">ALL of them ARE parallelograms (4 sides, opposite sides parallel).</div>
+    <div class="answer">D — parallelogram</div>
+  </div>
+</section>
+
+<!-- Q12 -->
+<section class="question" id="q12">
+  <div class="q-header">
+    <div class="q-num word">12</div>
+    <div>
+      <div class="q-tag">Interpreting Equations</div>
+      <div class="q-prompt">Lucas used 8 × 2 = 16 to solve a problem. Which problem?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">8 × 2 means "8 groups of 2" or "2 groups of 8."</div>
+    <div class="step">A: 8 − 2 ✗ &nbsp; B: 8 ÷ 2 ✗ &nbsp; D: 8 + 2 ✗</div>
+    <div class="step">C: Ryan has 2× as many as Felicia (8) → 2 × 8 = 16 ✓</div>
+    <div class="answer">C — Ryan has 2 times as many marbles as Felicia</div>
+  </div>
+</section>
+
+<!-- Q13 -->
+<section class="question" id="q13">
+  <div class="q-header">
+    <div class="q-num frac">13</div>
+    <div>
+      <div class="q-tag">Equivalent Fractions</div>
+      <div class="q-prompt">W (1/2 shaded), X (2/4 shaded), Y, Z. Which two show EQUIVALENT fractions?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">W = 1/2 shaded. X = 2/4 shaded. <span class="math">1/2 = 2/4</span> ✓</div>
+    <div class="answer">A — Figures W and X</div>
+  </div>
+</section>
+
+<!-- Q14 -->
+<section class="question" id="q14">
+  <div class="q-header">
+    <div class="q-num frac">14</div>
+    <div>
+      <div class="q-tag">Adding Mixed Numbers</div>
+      <div class="q-prompt">Which has a sum equal to 2 3/8 + 3 4/8?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Convert: 2 3/8 = <strong>19/8</strong> &nbsp; 3 4/8 = <strong>28/8</strong></div>
+    <div class="step">Sum = 19/8 + 28/8 = <strong>47/8</strong></div>
+    <div class="step">Check choices for one that adds to 47/8: <span class="math">23/8 + 24/8 = 47/8</span> (not listed) — try the others.</div>
+    <div class="step">Look for the pair that sums to 47/8. (From answer choices: 19/8 + 28/8 = 47/8 ✓)</div>
+    <div class="answer">B — 19/8 + 28/8</div>
+  </div>
+</section>
+
+<!-- Q15 -->
+<section class="question" id="q15">
+  <div class="q-header">
+    <div class="q-num frac">15</div>
+    <div>
+      <div class="q-tag">Modeling Multiplication</div>
+      <div class="q-prompt">Which diagram models 4 × 2/3?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">4 × 2/3 means "4 jumps of 2/3 each."</div>
+    <div class="step">Look for FOUR jumps, each covering 2/3.</div>
+    <div class="step">Total should land on 8/3.</div>
+    <div class="answer">The diagram with 4 jumps, each 2 thirds long</div>
+  </div>
+</section>
+
+<!-- Q16 -->
+<section class="question" id="q16">
+  <div class="q-header">
+    <div class="q-num num">16</div>
+    <div>
+      <div class="q-tag">Rounding</div>
+      <div class="q-prompt">353,795 rounded to the nearest ten-thousand?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Ten-thousands digit: 35<u>3</u>,795 — the 5 is in the ten-thousands place.</div>
+    <div class="step">Look at next digit (3 in thousands). 3 &lt; 5, so round DOWN.</div>
+    <div class="step">350,000</div>
+    <div class="answer">B — 350,000</div>
+  </div>
+</section>
+
+<!-- Q17 -->
+<section class="question" id="q17">
+  <div class="q-header">
+    <div class="q-num geom">17</div>
+    <div>
+      <div class="q-tag">Polygons</div>
+      <div class="q-prompt">Alan sorts shapes into "pentagons." Which shape does NOT belong?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">A pentagon has exactly <strong>5 sides</strong>.</div>
+    <div class="step">Count sides on each shape. The hexagon (6 sides) does not belong.</div>
+    <div class="answer">B — the hexagon (6 sides)</div>
+  </div>
+</section>
+
+<!-- Q18 -->
+<section class="question" id="q18">
+  <div class="q-header">
+    <div class="q-num num">18</div>
+    <div>
+      <div class="q-tag">Comparing Numbers</div>
+      <div class="q-prompt">Tickets sold: 46,572 / 40,720 / 37,512 / 74,065. Which inequality is correct?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">A: 46,572 &gt; 37,512 ✓ (4 ten-thousands &gt; 3 ten-thousands)</div>
+    <div class="step">B: 37,512 &gt; 40,720 ✗ &nbsp; C: 74,065 &lt; 46,572 ✗ &nbsp; D: 46,572 &lt; 40,720 ✗</div>
+    <div class="answer">A — 46,572 &gt; 37,512</div>
+  </div>
+</section>
+
+<!-- Q19 -->
+<section class="question" id="q19">
+  <div class="q-header">
+    <div class="q-num num">19</div>
+    <div>
+      <div class="q-tag">Multi-digit × 1-digit</div>
+      <div class="q-prompt">7,805 toys per day × 7 days = ?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">7 × 7,805 = 7 × (7,000 + 800 + 5)</div>
+    <div class="step">= 49,000 + 5,600 + 35 = <strong>54,635</strong></div>
+    <div class="answer">C — 54,635 toys</div>
+  </div>
+</section>
+
+<!-- Q20 -->
+<section class="question" id="q20">
+  <div class="q-header">
+    <div class="q-num num">20</div>
+    <div>
+      <div class="q-tag">Subtraction</div>
+      <div class="q-prompt">64,019 − 47,264 = ?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Line them up by place value, borrow when needed.</div>
+    <div class="step">64,019 − 47,264 = <strong>16,755</strong></div>
+    <div class="answer">A — 16,755</div>
+    <div class="tip"><div class="tip-label">★ Check</div>16,755 + 47,264 should equal 64,019 ✓</div>
+  </div>
+</section>
+
+<!-- Q21 -->
+<section class="question" id="q21">
+  <div class="q-header">
+    <div class="q-num frac">21</div>
+    <div>
+      <div class="q-tag">Modeling Multiplication</div>
+      <div class="q-prompt">Which number line shows 2 × 1/4?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">2 × 1/4 = 2 jumps of 1/4 each, starting from 0.</div>
+    <div class="step">End point should be at 2/4.</div>
+    <div class="answer">The number line with 2 jumps of 1/4, ending at 2/4</div>
+  </div>
+</section>
+
+<!-- Q22 -->
+<section class="question" id="q22">
+  <div class="q-header">
+    <div class="q-num num">22</div>
+    <div>
+      <div class="q-tag">Place Value</div>
+      <div class="q-prompt">How does the 8 in 589,310 compare to the 8 in 598,301?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">589,3<strong>1</strong>0: the 8 is in the ten-thousands place (worth 80,000).</div>
+    <div class="step">598,301: the 8 is in the thousands place (worth 8,000).</div>
+    <div class="step">80,000 ÷ 8,000 = <strong>10 times</strong></div>
+    <div class="answer">B — It is 10 times as much</div>
+  </div>
+</section>
+
+<!-- Q23 -->
+<section class="question" id="q23">
+  <div class="q-header">
+    <div class="q-num geom">23</div>
+    <div>
+      <div class="q-tag">Triangles</div>
+      <div class="q-prompt">Which triangle is OBTUSE?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">An obtuse triangle has ONE angle &gt; 90°.</div>
+    <div class="step">A: 35, 65, 80 — all under 90° (acute)</div>
+    <div class="step">B: 30, 40, <strong>110</strong> — has 110° ✓ obtuse!</div>
+    <div class="step">C: 60, 60, 60 — all 60° (acute) &nbsp; D: has 90° (right)</div>
+    <div class="answer">B — angles 30°, 40°, 110°</div>
+  </div>
+</section>
+
+<!-- Q24 -->
+<section class="question" id="q24">
+  <div class="q-header">
+    <div class="q-num word">24</div>
+    <div>
+      <div class="q-tag">Multiplicative Comparison</div>
+      <div class="q-prompt">Erika: 6 postcards. Tanya bought 2× Erika. Tanya bought 4× Nathan. Tanya = ?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Tanya = 2 × Erika = 2 × 6 = <strong>12 postcards</strong></div>
+    <div class="answer">C — 12</div>
+    <div class="tip"><div class="tip-label">★ Trap</div>The Nathan info is extra! Read carefully — they only ask about Tanya.</div>
+  </div>
+</section>
+
+<!-- Q25 -->
+<section class="question" id="q25">
+  <div class="q-header">
+    <div class="q-num frac">25</div>
+    <div>
+      <div class="q-tag">Fractions × Whole, then Subtract</div>
+      <div class="q-prompt">Sarita has 14 yards. Wraps 12 presents using 5/6 yard each. Yards left?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <ol>
+      <li>Used: 12 × 5/6 = 60/6 = <strong>10 yards</strong></li>
+      <li>Left: 14 − 10 = <strong>4 yards</strong></li>
+    </ol>
+    <div class="answer">A — 4 yards</div>
+  </div>
+</section>
+
+<!-- Q26 -->
+<section class="question" id="q26">
+  <div class="q-header">
+    <div class="q-num num">26</div>
+    <div>
+      <div class="q-tag">Division</div>
+      <div class="q-prompt">Steppers earned $1,869 selling tickets at $7 each. How many tickets?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">1,869 ÷ 7 = ?</div>
+    <div class="step">7 × 200 = 1,400 (469 left)</div>
+    <div class="step">7 × 60 = 420 (49 left)</div>
+    <div class="step">7 × 7 = 49 (0 left)</div>
+    <div class="step">200 + 60 + 7 = <strong>267</strong></div>
+    <div class="answer">A — 267 tickets</div>
+  </div>
+</section>
+
+<!-- Q27 -->
+<section class="question" id="q27">
+  <div class="q-header">
+    <div class="q-num frac">27</div>
+    <div>
+      <div class="q-tag">Subtracting Fractions</div>
+      <div class="q-prompt">Jocelyn: 5/4 hours. Elin: 2/4 hr before lunch + 1/4 hr after = 3/4 hr. How much MORE did Jocelyn work?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <ol>
+      <li>Elin's total: 2/4 + 1/4 = <strong>3/4 hour</strong></li>
+      <li>Difference: 5/4 − 3/4 = <strong>2/4 hour</strong></li>
+    </ol>
+    <div class="answer">A — 2/4 hour</div>
+  </div>
+</section>
+
+<!-- Q28 -->
+<section class="question" id="q28">
+  <div class="q-header">
+    <div class="q-num word">28</div>
+    <div>
+      <div class="q-tag">Multi-Step</div>
+      <div class="q-prompt">4 tacos $4 + 9 tamales $3 + 1 horchata $3. Paid $50. Change?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <ol>
+      <li>Tacos: 4 × $4 = <strong>$16</strong></li>
+      <li>Tamales: 9 × $3 = <strong>$27</strong></li>
+      <li>Horchata: <strong>$3</strong></li>
+      <li>Total: $16 + $27 + $3 = <strong>$46</strong></li>
+      <li>Change: $50 − $46 = <strong>$4</strong></li>
+    </ol>
+    <div class="answer">A — $4</div>
+  </div>
+</section>
+
+<!-- Q29 -->
+<section class="question" id="q29">
+  <div class="q-header">
+    <div class="q-num frac">29</div>
+    <div>
+      <div class="q-tag">Number Lines · Fractions</div>
+      <div class="q-prompt">Which number line shows the SAME product as 9 × 1/5, but using different factors?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">9 × 1/5 = <strong>9/5</strong></div>
+    <div class="step">"Different factors" same product: like 3 × 3/5 = 9/5 ✓</div>
+    <div class="step">Look for 3 jumps of 3/5 each, ending at 9/5.</div>
+    <div class="answer">The number line with 3 equal jumps of 3/5 ending at 9/5</div>
+  </div>
+</section>
+
+<!-- Q30 -->
+<section class="question" id="q30">
+  <div class="q-header">
+    <div class="q-num geom">30</div>
+    <div>
+      <div class="q-tag">Angles</div>
+      <div class="q-prompt">Rita draws a 20° angle. What's TRUE about it?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">A 20° angle "turns through" 20 of the one-degree wedges in a circle.</div>
+    <div class="step">B: 360° angles are full circles — way too big.</div>
+    <div class="step">C: 1/20 of a circle would be 360÷20 = 18° (not 20°).</div>
+    <div class="answer">A — It turns through 20 one-degree angles</div>
+  </div>
+</section>
+
+<div class="session-banner">Session 2 · Questions 31–44</div>
+
+<!-- Q31 -->
+<section class="question" id="q31">
+  <div class="q-header">
+    <div class="q-num num">31</div>
+    <div>
+      <div class="q-tag">Multi-digit Multiplication</div>
+      <div class="q-prompt">Product of 48 and 28?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Area model: (40 × 20) + (40 × 8) + (8 × 20) + (8 × 8)</div>
+    <div class="step">= 800 + 320 + 160 + 64 = <strong>1,344</strong></div>
+    <div class="answer">D — 1,344</div>
+  </div>
+</section>
+
+<!-- Q32 -->
+<section class="question" id="q32">
+  <div class="q-header">
+    <div class="q-num frac">32</div>
+    <div>
+      <div class="q-tag">Comparing Fractions</div>
+      <div class="q-prompt">Olivia served 6/8 of apple pie and 7/12 of blueberry pie. Compare.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Common denominator = 24</div>
+    <div class="step">6/8 = <strong>18/24</strong> &nbsp; 7/12 = <strong>14/24</strong></div>
+    <div class="step">18/24 &gt; 14/24, so <strong>6/8 &gt; 7/12</strong></div>
+    <div class="answer">A — 6/8 &gt; 7/12</div>
+  </div>
+</section>
+
+<!-- Q33 -->
+<section class="question" id="q33">
+  <div class="q-header">
+    <div class="q-num num">33</div>
+    <div>
+      <div class="q-tag">Multiples</div>
+      <div class="q-prompt">Vance lists multiples of an EVEN one-digit number. Which CANNOT be on the list?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Multiples of any even number are always EVEN.</div>
+    <div class="step">2 (even) ✓ &nbsp; 33 (ODD!) ✗ &nbsp; 50 ✓ &nbsp; 98 ✓</div>
+    <div class="answer">B — 33</div>
+  </div>
+</section>
+
+<!-- Q34 -->
+<section class="question" id="q34">
+  <div class="q-header">
+    <div class="q-num geom">34</div>
+    <div>
+      <div class="q-tag">Lines of Symmetry</div>
+      <div class="q-prompt">Which figure shows INCORRECT lines of symmetry?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Check each figure: would folding on each line make the halves match?</div>
+    <div class="step">A rectangle (D) has only 2 lines of symmetry (horizontal & vertical). The diagonal lines on D are WRONG — folding on a diagonal of a non-square rectangle, the halves do NOT match.</div>
+    <div class="answer">D — the rectangle (the diagonal lines are not symmetry lines)</div>
+  </div>
+</section>
+
+<!-- Q35 -->
+<section class="question" id="q35">
+  <div class="q-header">
+    <div class="q-num meas">35</div>
+    <div>
+      <div class="q-tag">Area & Perimeter</div>
+      <div class="q-prompt">Basil planter: 10 × 4 (area = 40, perimeter = 28). Ginger planter: SAME area, DIFFERENT perimeter. Which?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Need area = 40 sq in.</div>
+    <ul>
+      <li>A: 7 × 6 = 42 ✗</li>
+      <li>B: 8 × 5 = <strong>40 ✓</strong> (perimeter = 26, different from 28 ✓)</li>
+      <li>C: 9 × 5 = 45 ✗ &nbsp; D: 7 × 7 = 49 ✗</li>
+    </ul>
+    <div class="answer">B — 8 inches × 5 inches</div>
+  </div>
+</section>
+
+<!-- Q36 -->
+<section class="question" id="q36">
+  <div class="q-header">
+    <div class="q-num geom">36</div>
+    <div>
+      <div class="q-tag">Adding Angles</div>
+      <div class="q-prompt">∠AOB = 40°, ∠BOC = 60°, ∠COD = 20°. What is ∠AOD?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">∠AOD goes all the way from ray A to ray D.</div>
+    <div class="step">Add the pieces: 40 + 60 + 20 = <strong>120°</strong></div>
+    <div class="answer">120 degrees</div>
+  </div>
+</section>
+
+<!-- Q37 -->
+<section class="question" id="q37">
+  <div class="q-header">
+    <div class="q-num num">37</div>
+    <div>
+      <div class="q-tag">Multi-digit Multiplication</div>
+      <div class="q-prompt">Manager orders 36 cases. Each case = 24 cans. Total cans?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">36 × 24 = (36 × 20) + (36 × 4)</div>
+    <div class="step">= 720 + 144 = <strong>864</strong></div>
+    <div class="answer">864 cans</div>
+  </div>
+</section>
+
+<!-- Q38 -->
+<section class="question" id="q38">
+  <div class="q-header">
+    <div class="q-num alg">38</div>
+    <div>
+      <div class="q-tag">Patterns</div>
+      <div class="q-prompt">Pattern: 7, 14, 21, 28, 35... ("add 7"). Find the 20th number.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Each term = position × 7 (1st=7, 2nd=14, 3rd=21...)</div>
+    <div class="step">20th term = 20 × 7 = <strong>140</strong></div>
+    <div class="answer">140</div>
+  </div>
+</section>
+
+<!-- Q39 -->
+<section class="question" id="q39">
+  <div class="q-header">
+    <div class="q-num word">39</div>
+    <div>
+      <div class="q-tag">Equations · Word Problem</div>
+      <div class="q-prompt">Maria: 20 green + 17 gold = 37 stickers. Lucca gave 4× as many as Maria. Lucca says 20+17=37 and 4×37=T represent total. Is he right?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Maria gave 37 stickers. Lucca gave 4 × 37 = <strong>148 stickers</strong>.</div>
+    <div class="step">TOTAL given by both = 37 + 148 = <strong>185 stickers</strong>.</div>
+    <div class="step">Lucca's equation 4 × 37 = T only finds LUCCA's stickers, not the TOTAL.</div>
+    <div class="answer">No — T should equal 185 (Maria's 37 + Lucca's 148). The equation should be 37 + (4 × 37) = T</div>
+  </div>
+</section>
+
+<!-- Q40 -->
+<section class="question" id="q40">
+  <div class="q-header">
+    <div class="q-num frac">40</div>
+    <div>
+      <div class="q-tag">Adding Fractions · Subtract from Whole</div>
+      <div class="q-prompt">Ava: 1/12. Carter: 2/12. Mark: 4/12. Dad plants the rest. Dad's fraction?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Total of others: 1/12 + 2/12 + 4/12 = <strong>7/12</strong></div>
+    <div class="step">Whole section = 12/12. Dad = 12/12 − 7/12 = <strong>5/12</strong></div>
+    <div class="answer">5/12</div>
+  </div>
+</section>
+
+<!-- Q41 -->
+<section class="question" id="q41">
+  <div class="q-header">
+    <div class="q-num word">41</div>
+    <div>
+      <div class="q-tag">Division · Multiple Solutions</div>
+      <div class="q-prompt">Large bag = 9 apples, small bag = 6 apples. Order = 156 apples. Use BOTH bag types, ALL bags COMPLETELY filled. Least number of EACH bag?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Try mostly large bags: 156 ÷ 9 = 17 R 3 (no good — leftover)</div>
+    <div class="step">Try 16 large = 144. Remaining 12 ÷ 6 = 2 small bags. ✓</div>
+    <div class="step">Check: 16 × 9 + 2 × 6 = 144 + 12 = 156 ✓</div>
+    <div class="step">Want LEAST bags total: 16 + 2 = 18 bags. Try other combos to confirm fewest.</div>
+    <div class="answer">16 large bags and 2 small bags (= 18 bags total)</div>
+  </div>
+</section>
+
+<!-- Q42 -->
+<section class="question" id="q42">
+  <div class="q-header">
+    <div class="q-num frac">42</div>
+    <div>
+      <div class="q-tag">Adding Fractions · Subtract from Whole</div>
+      <div class="q-prompt">Contractor: 3/8 of kitchen per day. After 2 days, how much LEFT?</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <ol>
+      <li>2 days done: 3/8 + 3/8 = <strong>6/8</strong></li>
+      <li>Whole = 8/8. Left = 8/8 − 6/8 = <strong>2/8</strong> (or 1/4)</li>
+    </ol>
+    <div class="answer">2/8 of the kitchen left</div>
+  </div>
+</section>
+
+<!-- Q43 -->
+<section class="question" id="q43">
+  <div class="q-header">
+    <div class="q-num geom">43</div>
+    <div>
+      <div class="q-tag">Acute Angles</div>
+      <div class="q-prompt">Letter A with vertices A, B, C, D, E. Find an ACUTE angle.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step">Acute = LESS than 90°.</div>
+    <div class="step">The angle at the TOP of the A (∠BCD or ∠ACE) is sharp/pointy = acute. Also the bottom angles ∠CAB (or ∠CAE) at the feet of the A are acute.</div>
+    <div class="answer">∠BCD (top point of A) — it's acute because it's smaller than a right angle (90°)</div>
+    <div class="tip"><div class="tip-label">★ How to explain</div>"It's smaller than a square corner / less than 90°." Imagine a corner of a piece of paper — the angle is narrower than that.</div>
+  </div>
+</section>
+
+<!-- Q44 -->
+<section class="question" id="q44">
+  <div class="q-header">
+    <div class="q-num num">44</div>
+    <div>
+      <div class="q-tag">Division · Remainders · Two Parts</div>
+      <div class="q-prompt">PART 1: 439 plants ÷ 7 rows. Leftover? PART 2: 439 + 291 = 730 plants ÷ 7. Two ways to find leftover.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="step"><strong>Part 1:</strong> 439 ÷ 7 = 62 R 5. <strong>5 plants left over.</strong></div>
+    <div class="step"><strong>Part 2 — Way #1:</strong> Add first, then divide. 439 + 291 = 730. 730 ÷ 7 = 104 R 2. <strong>2 left over.</strong></div>
+    <div class="step"><strong>Part 2 — Way #2:</strong> Use Part 1's leftovers. 439 had 5 left. 291 ÷ 7 = 41 R 4 (4 left). Combine leftovers: 5 + 4 = 9 = one more group of 7 with <strong>2 left over</strong>. ✓</div>
+    <div class="answer">Part 1: 5 plants &nbsp;|&nbsp; Part 2: 2 plants left (both methods agree)</div>
+  </div>
+</section>
+
+<div class="footer">
+  <div style="font-size: 22px; margin-bottom: 8px;">✦ ✦ ✦</div>
+  <div>Re-read · Underline · Show your work · Check 💪</div>
+</div>
+
+</div>
+</body>
+</html>

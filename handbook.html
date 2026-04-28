@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 4th Grade Math Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8EC;
+    --paper: #FFFEF7;
+    --ink: #2C2416;
+    --berry: #D7456E;
+    --berry-deep: #A8294D;
+    --tangerine: #F58A3D;
+    --sun: #FFD23F;
+    --mint: #4FB286;
+    --sky: #5DA9E9;
+    --plum: #6B4E8B;
+    --lavender: #B8A1D9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 70vh;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,210,63,0.35), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(215,69,110,0.3), transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(79,178,134,0.2), transparent 60%),
+      linear-gradient(135deg, #5DA9E9 0%, #6B4E8B 100%);
+    color: white;
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--ink);
+  }
+
+  .cover-deco {
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+  }
+  .cover-deco:nth-child(1) { top: 10%; left: 8%; animation-delay: 0s; }
+  .cover-deco:nth-child(2) { top: 70%; left: 12%; animation-delay: 1s; }
+  .cover-deco:nth-child(3) { top: 20%; right: 10%; animation-delay: 2s; }
+  .cover-deco:nth-child(4) { top: 75%; right: 8%; animation-delay: 3s; }
+  .cover-deco:nth-child(5) { top: 45%; left: 5%; animation-delay: 0.5s; }
+  .cover-deco:nth-child(6) { top: 50%; right: 6%; animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .cover-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+
+  .cover-eyebrow {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
+
+  .cover h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(42px, 8vw, 88px);
+    line-height: 0.95;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+    text-shadow: 4px 4px 0 rgba(44, 36, 22, 0.25);
+  }
+
+  .cover h1 em {
+    font-style: italic;
+    color: var(--sun);
+    font-weight: 900;
+  }
+
+  .cover p {
+    font-size: 20px;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* CONTAINER */
+  .container { max-width: 1000px; margin: 0 auto; padding: 60px 24px 80px; }
+
+  /* INTRO MESSAGE */
+  .intro-msg {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+    padding: 36px;
+    margin-bottom: 56px;
+    box-shadow: 10px 10px 0 var(--ink);
+    position: relative;
+  }
+  .intro-msg::before {
+    content: "👋";
+    position: absolute;
+    top: -22px;
+    left: 30px;
+    font-size: 36px;
+    background: var(--sun);
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .intro-msg h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--berry-deep);
+  }
+  .intro-msg p { font-size: 16px; }
+
+  /* TOC */
+  .toc {
+    margin-bottom: 64px;
+  }
+  .toc-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .toc-title h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .toc-title p {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--berry-deep);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .toc-section {
+    margin-bottom: 28px;
+  }
+  .toc-section-label {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .toc-section-label .emoji {
+    font-size: 28px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .toc-item {
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.2s;
+    box-shadow: 3px 3px 0 var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toc-item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .toc-item:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .toc-item .num {
+    background: var(--berry);
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    border: 2px solid var(--ink);
+  }
+
+  .toc-section.numbers .num { background: var(--sky); }
+  .toc-section.fractions .num { background: var(--berry); }
+  .toc-section.geometry .num { background: var(--mint); }
+  .toc-section.measurement .num { background: var(--tangerine); }
+  .toc-section.problemsolving .num { background: var(--plum); }
+  .toc-section.data .num { background: var(--berry-deep); }
+
+  /* CHAPTER */
+  .chapter {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+    padding: 0;
+    margin-bottom: 40px;
+    box-shadow: 8px 8px 0 var(--ink);
+    overflow: hidden;
+    scroll-margin-top: 20px;
+  }
+
+  .chapter-banner {
+    padding: 28px 36px;
+    background: var(--berry);
+    color: white;
+    border-bottom: 3px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .chapter:nth-of-type(odd) .chapter-banner { background: var(--berry); }
+  .chapter:nth-of-type(even) .chapter-banner { background: var(--mint); }
+  .chapter:nth-of-type(3n) .chapter-banner { background: var(--sky); }
+  .chapter:nth-of-type(4n) .chapter-banner { background: var(--tangerine); }
+  .chapter:nth-of-type(5n) .chapter-banner { background: var(--plum); }
+  .chapter:nth-of-type(7n) .chapter-banner { background: var(--berry-deep); }
+
+  .chapter-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1;
+    background: white;
+    color: var(--ink);
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+    flex-shrink: 0;
+  }
+
+  .chapter-title-block { flex: 1; }
+  .chapter-category {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.95;
+  }
+  .chapter-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .chapter-body { padding: 32px 36px 36px; }
+
+  .lead {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .lead em {
+    background: var(--sun);
+    padding: 1px 6px;
+    font-style: normal;
+    font-weight: 800;
+    border-radius: 4px;
+  }
+
+  /* BLOCKS */
+  .key-idea {
+    background: linear-gradient(135deg, var(--sun) 0%, #FFE082 100%);
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-weight: 700;
+    font-size: 17px;
+    box-shadow: 4px 4px 0 var(--ink);
+    position: relative;
+    padding-left: 64px;
+  }
+  .key-idea::before {
+    content: "💡";
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+  }
+
+  .example {
+    background: linear-gradient(135deg, #F4FAFE 0%, #E3F2FD 100%);
+    border: 2.5px solid var(--sky);
+    border-radius: 14px;
+    padding: 22px;
+    margin: 20px 0;
+  }
+  .example-label {
+    font-weight: 900;
+    color: var(--sky);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .example-label::before {
+    content: "✦";
+    font-size: 16px;
+  }
+  .example p { margin-bottom: 8px; }
+  .example p:last-child { margin-bottom: 0; }
+
+  .tip {
+    background: linear-gradient(135deg, #EDFAF3 0%, #DBF5E6 100%);
+    border-left: 5px solid var(--mint);
+    padding: 16px 20px;
+    margin: 18px 0;
+    border-radius: 0 12px 12px 0;
+  }
+  .tip-label {
+    font-weight: 900;
+    color: var(--mint);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tip-label::before { content: "⭐"; font-size: 16px; }
+
+  .warn {
+    background: linear-gradient(135deg, #FFF0F4 0%, #FFE0EA 100%);
+    border-left: 5px solid var(--berry);
+    padding: 16px 20px;
+    margin: 18px 0;
+    border-radius: 0 12px 12px 0;
+  }
+  .warn-label {
+    font-weight: 900;
+    color: var(--berry);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .warn-label::before { content: "⚠️"; font-size: 14px; }
+
+  .try-it {
+    background: linear-gradient(135deg, #F3EBFF 0%, #E8DAFF 100%);
+    border: 2.5px dashed var(--plum);
+    border-radius: 14px;
+    padding: 22px;
+    margin: 20px 0;
+  }
+  .try-it-label {
+    font-weight: 900;
+    color: var(--plum);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .try-it-label::before { content: "✏️"; font-size: 18px; }
+
+  .try-it ol { padding-left: 24px; }
+  .try-it ol li { margin-bottom: 10px; font-weight: 600; }
+  .try-it details {
+    margin-top: 14px;
+    background: white;
+    border: 2px solid var(--plum);
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+  }
+  .try-it summary {
+    font-weight: 800;
+    color: var(--plum);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .try-it details[open] summary { margin-bottom: 8px; }
+  .try-it details ol {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+  .try-it details li {
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .visual {
+    margin: 24px 0;
+    padding: 24px;
+    background: white;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  /* TYPE */
+  p { margin-bottom: 12px; }
+  strong { color: var(--berry-deep); font-weight: 800; }
+
+  .math {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    background: white;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 2px solid var(--ink);
+    display: inline-block;
+    margin: 2px;
+    font-size: 16px;
+  }
+
+  ul, ol { padding-left: 26px; margin: 12px 0; }
+  ul li, ol li { margin-bottom: 6px; }
+
+  svg { max-width: 100%; height: auto; }
+
+  /* SECTION DIVIDER */
+  .divider {
+    text-align: center;
+    margin: 60px 0 40px;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--berry-deep);
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    display: inline-block;
+    width: 60px;
+    height: 3px;
+    background: var(--ink);
+    vertical-align: middle;
+    margin: 0 16px;
+  }
+
+  /* CHEAT SHEET */
+  .cheatsheet {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 24px;
+    padding: 40px;
+    margin: 60px 0;
+    border: 4px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--berry);
+  }
+  .cheatsheet h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--sun);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .cheatsheet > p {
+    text-align: center;
+    margin-bottom: 28px;
+    opacity: 0.9;
+  }
+  .cs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .cs-card {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,248,236,0.3);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .cs-card-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    color: var(--sun);
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .cs-card p {
+    font-size: 14px;
+    margin: 0;
+    color: var(--cream);
+    opacity: 0.95;
+  }
+
+  /* CLOSING */
+  .closing {
+    text-align: center;
+    padding: 60px 24px 20px;
+  }
+  .closing-stars {
+    font-size: 32px;
+    margin-bottom: 16px;
+    letter-spacing: 12px;
+    color: var(--sun);
+  }
+  .closing h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--berry-deep);
+    margin-bottom: 12px;
+  }
+  .closing p {
+    font-weight: 700;
+    color: var(--ink);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .chapter-banner { flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px; }
+    .chapter-num { font-size: 40px; width: 60px; height: 60px; }
+    .chapter-title { font-size: 24px; }
+    .chapter-body { padding: 24px 20px 28px; }
+    .key-idea { padding-left: 56px; }
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .cover { min-height: auto; padding: 40px 20px; page-break-after: always; }
+    .chapter { box-shadow: none; page-break-inside: avoid; }
+    .chapter-banner { background: #f0f0f0 !important; color: var(--ink) !important; }
+    .toc-item { box-shadow: none; }
+    .cheatsheet { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-deco">✦</div>
+  <div class="cover-deco">✚</div>
+  <div class="cover-deco">⬡</div>
+  <div class="cover-deco">◇</div>
+  <div class="cover-deco">∞</div>
+  <div class="cover-deco">π</div>
+
+  <div class="cover-content">
+    <div class="cover-eyebrow">A Friendly Reference Book</div>
+    <h1>The 4th Grade<br>Math <em>Handbook</em></h1>
+    <p>All the big ideas of fourth grade math — explained, drawn, and made simple. Flip through whenever you need a refresher!</p>
+    <div class="cover-pill">For curious minds 🌱</div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- INTRO -->
+<div class="intro-msg">
+  <h2>Hi there, math friend!</h2>
+  <p>This handbook covers <strong>22 big ideas</strong> from 4th grade math. Each one has a clear explanation, a picture to help it stick, and a "Try It Yourself" problem so you can see if you've got it. You don't need to read it in order — jump to whatever you're curious about!</p>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-title">
+    <h2>Inside This Handbook</h2>
+    <p>22 Concepts · 6 Sections</p>
+  </div>
+
+  <div class="toc-section numbers">
+    <div class="toc-section-label"><span class="emoji">🔢</span> Working With Numbers</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#c1"><span class="num">1</span> Place Value</a>
+      <a class="toc-item" href="#c2"><span class="num">2</span> Rounding Numbers</a>
+      <a class="toc-item" href="#c3"><span class="num">3</span> Comparing Big Numbers</a>
+      <a class="toc-item" href="#c4"><span class="num">4</span> Big Multiplication</a>
+      <a class="toc-item" href="#c5"><span class="num">5</span> Big Division &amp; Remainders</a>
+      <a class="toc-item" href="#c6"><span class="num">6</span> Factors &amp; Multiples</a>
+      <a class="toc-item" href="#c7"><span class="num">7</span> Number Patterns</a>
+    </div>
+  </div>
+
+  <div class="toc-section fractions">
+    <div class="toc-section-label"><span class="emoji">🍕</span> Fractions</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#c8"><span class="num">8</span> What Is a Fraction?</a>
+      <a class="toc-item" href="#c9"><span class="num">9</span> Equivalent Fractions</a>
+      <a class="toc-item" href="#c10"><span class="num">10</span> Comparing Fractions</a>
+      <a class="toc-item" href="#c11"><span class="num">11</span> Mixed Numbers</a>
+      <a class="toc-item" href="#c12"><span class="num">12</span> Adding &amp; Subtracting</a>
+      <a class="toc-item" href="#c13"><span class="num">13</span> Fraction × Whole Number</a>
+      <a class="toc-item" href="#c14"><span class="num">14</span> Decimals &amp; Fractions</a>
+    </div>
+  </div>
+
+  <div class="toc-section geometry">
+    <div class="toc-section-label"><span class="emoji">📐</span> Geometry</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#c15"><span class="num">15</span> Lines &amp; Angles</a>
+      <a class="toc-item" href="#c16"><span class="num">16</span> Triangles</a>
+      <a class="toc-item" href="#c17"><span class="num">17</span> Quadrilaterals</a>
+      <a class="toc-item" href="#c18"><span class="num">18</span> Symmetry</a>
+    </div>
+  </div>
+
+  <div class="toc-section measurement">
+    <div class="toc-section-label"><span class="emoji">📏</span> Measurement</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#c19"><span class="num">19</span> Area &amp; Perimeter</a>
+      <a class="toc-item" href="#c20"><span class="num">20</span> Units &amp; Conversions</a>
+    </div>
+  </div>
+
+  <div class="toc-section data">
+    <div class="toc-section-label"><span class="emoji">📊</span> Data</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#c21"><span class="num">21</span> Line Plots</a>
+    </div>
+  </div>
+
+  <div class="toc-section problemsolving">
+    <div class="toc-section-label"><span class="emoji">🧠</span> Problem Solving</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#c22"><span class="num">22</span> Word Problem Strategy</a>
+    </div>
+  </div>
+</nav>
+
+<div class="divider">Section One · Working With Numbers</div>
+
+<!-- CHAPTER 1: PLACE VALUE -->
+<section class="chapter" id="c1">
+  <div class="chapter-banner">
+    <div class="chapter-num">1</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Numbers · Big Idea</div>
+      <div class="chapter-title">Place Value</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Every digit in a number lives in a <em>place</em>, and where it lives tells you how much it's worth.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito, sans-serif" font-weight="700">
+          <rect x="20" y="30" width="80" height="70" fill="#FFD23F" stroke="#2C2416" stroke-width="2.5" rx="8"/>
+          <text x="60" y="55" text-anchor="middle" font-size="11" fill="#2C2416">HUNDRED</text>
+          <text x="60" y="70" text-anchor="middle" font-size="11" fill="#2C2416">THOUSANDS</text>
+          <text x="60" y="90" text-anchor="middle" font-size="10" fill="#2C2416" font-style="italic">100,000s</text>
+
+          <rect x="105" y="30" width="80" height="70" fill="#F58A3D" stroke="#2C2416" stroke-width="2.5" rx="8"/>
+          <text x="145" y="55" text-anchor="middle" font-size="11" fill="white">TEN</text>
+          <text x="145" y="70" text-anchor="middle" font-size="11" fill="white">THOUSANDS</text>
+          <text x="145" y="90" text-anchor="middle" font-size="10" fill="white" font-style="italic">10,000s</text>
+
+          <rect x="190" y="30" width="80" height="70" fill="#D7456E" stroke="#2C2416" stroke-width="2.5" rx="8"/>
+          <text x="230" y="62" text-anchor="middle" font-size="12" fill="white">THOUSANDS</text>
+          <text x="230" y="82" text-anchor="middle" font-size="10" fill="white" font-style="italic">1,000s</text>
+
+          <rect x="275" y="30" width="80" height="70" fill="#4FB286" stroke="#2C2416" stroke-width="2.5" rx="8"/>
+          <text x="315" y="62" text-anchor="middle" font-size="12" fill="white">HUNDREDS</text>
+          <text x="315" y="82" text-anchor="middle" font-size="10" fill="white" font-style="italic">100s</text>
+
+          <rect x="360" y="30" width="80" height="70" fill="#5DA9E9" stroke="#2C2416" stroke-width="2.5" rx="8"/>
+          <text x="400" y="62" text-anchor="middle" font-size="12" fill="white">TENS</text>
+          <text x="400" y="82" text-anchor="middle" font-size="10" fill="white" font-style="italic">10s</text>
+
+          <rect x="445" y="30" width="80" height="70" fill="#6B4E8B" stroke="#2C2416" stroke-width="2.5" rx="8"/>
+          <text x="485" y="62" text-anchor="middle" font-size="12" fill="white">ONES</text>
+          <text x="485" y="82" text-anchor="middle" font-size="10" fill="white" font-style="italic">1s</text>
+
+          <text x="60" y="155" text-anchor="middle" font-size="42" font-weight="900" fill="#2C2416" font-family="Fraunces, serif">2</text>
+          <text x="145" y="155" text-anchor="middle" font-size="42" font-weight="900" fill="#2C2416" font-family="Fraunces, serif">7</text>
+          <text x="230" y="155" text-anchor="middle" font-size="42" font-weight="900" fill="#2C2416" font-family="Fraunces, serif">4</text>
+          <text x="315" y="155" text-anchor="middle" font-size="42" font-weight="900" fill="#2C2416" font-family="Fraunces, serif">8</text>
+          <text x="400" y="155" text-anchor="middle" font-size="42" font-weight="900" fill="#2C2416" font-family="Fraunces, serif">5</text>
+          <text x="485" y="155" text-anchor="middle" font-size="42" font-weight="900" fill="#2C2416" font-family="Fraunces, serif">3</text>
+
+          <text x="270" y="190" text-anchor="middle" font-size="15" fill="#A8294D" font-weight="800">two hundred seventy-four thousand, eight hundred fifty-three</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">A digit one place to the LEFT is worth <strong>10 times more</strong>. The 8 in 80 is ten times bigger than the 8 in 8!</div>
+
+    <div class="example">
+      <div class="example-label">In action</div>
+      <p>The number <strong>274,853</strong> means:</p>
+      <p>2 hundred-thousands (200,000) + 7 ten-thousands (70,000) + 4 thousands (4,000) + 8 hundreds (800) + 5 tens (50) + 3 ones (3)</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>What is the value of the 6 in <strong>361,420</strong>?</li>
+        <li>How does the 4 in 4,000 compare to the 4 in 400?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>60,000 (the 6 is in the ten-thousands place)</li>
+          <li>It's 10 times bigger</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2: ROUNDING -->
+<section class="chapter" id="c2">
+  <div class="chapter-banner">
+    <div class="chapter-num">2</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Numbers · Big Idea</div>
+      <div class="chapter-title">Rounding Numbers</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Rounding makes numbers <em>simpler</em> by bumping them to the nearest 10, 100, 1,000, or higher.</p>
+
+    <div class="key-idea">5 or more, raise the score. 4 or less, let it rest.</div>
+
+    <p><strong>How to round any number:</strong></p>
+    <ol>
+      <li>Find the digit you're rounding to (e.g., the hundreds spot).</li>
+      <li>Look at the digit RIGHT AFTER it.</li>
+      <li>If that digit is <strong>5 or more</strong>, round UP. If it's <strong>4 or less</strong>, round DOWN.</li>
+      <li>Change every digit AFTER the rounding spot to zero.</li>
+    </ol>
+
+    <div class="example">
+      <div class="example-label">Round 353,795 to the nearest ten-thousand</div>
+      <p>Ten-thousands digit is the <strong>5</strong> in 3<u>5</u>3,795.</p>
+      <p>The next digit (3) is less than 5, so round DOWN → keep the 5.</p>
+      <p>Make all the digits after into zeros: <strong>350,000</strong></p>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Round 47,628 to the nearest thousand</div>
+      <p>Thousands digit is <strong>7</strong>. Next digit (6) is 5+, so round UP.</p>
+      <p>7 becomes 8. Answer: <strong>48,000</strong></p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Round 6,247 to the nearest hundred.</li>
+        <li>Round 89,500 to the nearest thousand.</li>
+        <li>Round 162,839 to the nearest ten-thousand.</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>6,200</li>
+          <li>90,000 (the 5 rounds up)</li>
+          <li>160,000</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 3: COMPARING -->
+<section class="chapter" id="c3">
+  <div class="chapter-banner">
+    <div class="chapter-num">3</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Numbers · Big Idea</div>
+      <div class="chapter-title">Comparing Big Numbers</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Three little symbols tell you how numbers compare to each other.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 130" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Fraunces, serif" font-weight="900">
+          <circle cx="80" cy="60" r="45" fill="#FFD23F" stroke="#2C2416" stroke-width="3"/>
+          <text x="80" y="78" text-anchor="middle" font-size="48" fill="#2C2416">&gt;</text>
+          <text x="80" y="125" text-anchor="middle" font-size="13" font-family="Nunito" font-weight="700" fill="#2C2416">greater than</text>
+
+          <circle cx="250" cy="60" r="45" fill="#4FB286" stroke="#2C2416" stroke-width="3"/>
+          <text x="250" y="78" text-anchor="middle" font-size="48" fill="white">&lt;</text>
+          <text x="250" y="125" text-anchor="middle" font-size="13" font-family="Nunito" font-weight="700" fill="#2C2416">less than</text>
+
+          <circle cx="420" cy="60" r="45" fill="#D7456E" stroke="#2C2416" stroke-width="3"/>
+          <text x="420" y="74" text-anchor="middle" font-size="42" fill="white">=</text>
+          <text x="420" y="125" text-anchor="middle" font-size="13" font-family="Nunito" font-weight="700" fill="#2C2416">equal to</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">The "alligator's mouth" always opens to eat the BIGGER number. 🐊</div>
+
+    <p><strong>To compare two big numbers:</strong></p>
+    <ol>
+      <li>Make sure both have the same number of digits (or check the bigger one wins automatically if longer).</li>
+      <li>Compare digits LEFT to RIGHT.</li>
+      <li>The first place where they differ tells you the answer.</li>
+    </ol>
+
+    <div class="example">
+      <div class="example-label">Compare 46,572 and 37,512</div>
+      <p>Both have 5 digits. Look at the leftmost: <strong>4 vs 3</strong>.</p>
+      <p>4 &gt; 3, so <span class="math">46,572 &gt; 37,512</span></p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Put &gt;, &lt;, or = between: <span class="math">38,491 ___ 38,419</span></li>
+        <li>Put &gt;, &lt;, or = between: <span class="math">102,000 ___ 99,999</span></li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>&gt; (the 9 in tens beats the 1 in tens)</li>
+          <li>&gt; (a 6-digit number is always more than a 5-digit number)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4: MULTIPLICATION -->
+<section class="chapter" id="c4">
+  <div class="chapter-banner">
+    <div class="chapter-num">4</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Numbers · Big Idea</div>
+      <div class="chapter-title">Big Multiplication</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">When numbers get bigger, break them into <em>place value pieces</em> and multiply each part.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 480 250" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito, sans-serif" font-weight="700">
+          <text x="240" y="22" text-anchor="middle" font-size="16" fill="#A8294D" font-weight="900">AREA MODEL: 23 × 14</text>
+
+          <text x="160" y="55" text-anchor="middle" font-size="14" fill="#2C2416">20</text>
+          <text x="320" y="55" text-anchor="middle" font-size="14" fill="#2C2416">3</text>
+          <text x="60" y="115" text-anchor="middle" font-size="14" fill="#2C2416">10</text>
+          <text x="60" y="190" text-anchor="middle" font-size="14" fill="#2C2416">4</text>
+
+          <rect x="100" y="70" width="160" height="80" fill="#FFD23F" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="180" y="100" text-anchor="middle" font-size="13">10 × 20</text>
+          <text x="180" y="125" text-anchor="middle" font-size="22" font-family="Fraunces" font-weight="900">200</text>
+
+          <rect x="260" y="70" width="60" height="80" fill="#F58A3D" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="290" y="100" text-anchor="middle" font-size="12" fill="white">10 × 3</text>
+          <text x="290" y="125" text-anchor="middle" font-size="20" font-family="Fraunces" font-weight="900" fill="white">30</text>
+
+          <rect x="100" y="150" width="160" height="60" fill="#5DA9E9" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="180" y="175" text-anchor="middle" font-size="13" fill="white">4 × 20</text>
+          <text x="180" y="195" text-anchor="middle" font-size="20" font-family="Fraunces" font-weight="900" fill="white">80</text>
+
+          <rect x="260" y="150" width="60" height="60" fill="#4FB286" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="290" y="175" text-anchor="middle" font-size="12" fill="white">4 × 3</text>
+          <text x="290" y="195" text-anchor="middle" font-size="20" font-family="Fraunces" font-weight="900" fill="white">12</text>
+
+          <text x="380" y="100" font-size="14" fill="#2C2416">200</text>
+          <text x="380" y="120" font-size="14" fill="#2C2416">+ 30</text>
+          <text x="380" y="140" font-size="14" fill="#2C2416">+ 80</text>
+          <text x="380" y="160" font-size="14" fill="#2C2416">+ 12</text>
+          <line x1="370" y1="167" x2="440" y2="167" stroke="#2C2416" stroke-width="2"/>
+          <text x="380" y="195" font-size="22" font-family="Fraunces" font-weight="900" fill="#A8294D">322</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">Break each number into tens + ones. Multiply each piece. Add them all up. Done!</div>
+
+    <div class="tip">
+      <div class="tip-label">Estimate first</div>
+      <p>23 × 14 is close to 20 × 15 = 300. So your answer should be near 300. ✓ 322 makes sense!</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Use the area model: <span class="math">36 × 12</span></li>
+        <li>What's 7 × 305?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>432 (300 + 60 + 60 + 12)</li>
+          <li>2,135 (7 × 300 = 2,100, plus 7 × 5 = 35)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 5: DIVISION -->
+<section class="chapter" id="c5">
+  <div class="chapter-banner">
+    <div class="chapter-num">5</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Numbers · Big Idea</div>
+      <div class="chapter-title">Big Division &amp; Remainders</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Division is the <em>opposite</em> of multiplication. Sometimes things don't split evenly — and that leftover is called the <em>remainder</em>.</p>
+
+    <div class="example">
+      <div class="example-label">Example: 47 ÷ 6</div>
+      <p>How many groups of 6 fit into 47?</p>
+      <p>6 × 7 = 42 (close!). 47 − 42 = 5 left over.</p>
+      <p>So <strong>47 ÷ 6 = 7 remainder 5</strong>.</p>
+    </div>
+
+    <div class="key-idea">Always read the question to know what to do with the remainder!</div>
+
+    <div class="warn">
+      <div class="warn-label">Three flavors of "remainder questions"</div>
+      <ul>
+        <li><strong>"How many left over?"</strong> → answer = the remainder</li>
+        <li><strong>"How many vans/bags/boxes needed?"</strong> → round UP (you need an extra container for the leftovers!)</li>
+        <li><strong>"How many full groups?"</strong> → ignore the remainder</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Same numbers, different question</div>
+      <p>"38 students ÷ 8 per van"</p>
+      <p>38 ÷ 8 = 4 remainder 6</p>
+      <p>How many <strong>full vans</strong>? → 4 &nbsp; · &nbsp; How many vans <strong>needed</strong>? → 5 (don't leave anyone behind!)</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>You have 53 stickers and want to share equally between 7 friends. How many does each friend get? Any left over?</li>
+        <li>30 cookies, 4 per box. How many boxes do you need to fit them all?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>7 stickers each, with 4 left over (53 ÷ 7 = 7 R 4)</li>
+          <li>8 boxes (30 ÷ 4 = 7 R 2 — round up so the 2 extras have a home)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 6: FACTORS & MULTIPLES -->
+<section class="chapter" id="c6">
+  <div class="chapter-banner">
+    <div class="chapter-num">6</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Numbers · Big Idea</div>
+      <div class="chapter-title">Factors &amp; Multiples</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Factors and multiples are like <em>cousins</em> — they look similar but mean different things.</p>
+
+    <div class="key-idea">
+      <strong>Factors</strong> are the numbers you multiply TO GET a number.<br>
+      <strong>Multiples</strong> are what you GET when you multiply.
+    </div>
+
+    <div class="example">
+      <div class="example-label">Factors of 12</div>
+      <p>What pairs of numbers multiply to make 12?</p>
+      <p>1 × 12, 2 × 6, 3 × 4</p>
+      <p>So the factors of 12 are: <strong>1, 2, 3, 4, 6, 12</strong></p>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Multiples of 4</div>
+      <p>Just count by 4s — like skip counting!</p>
+      <p><strong>4, 8, 12, 16, 20, 24, 28, 32...</strong></p>
+      <p>(It's the times-4 list!)</p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Cool fact about even numbers</div>
+      <p>Multiples of any EVEN number are always EVEN. So 33 can't be a multiple of 2, 4, 6, or 8 — it's odd!</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>List all the factors of 18.</li>
+        <li>What are the first 5 multiples of 7?</li>
+        <li>Is 35 a multiple of 5? Of 6?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>1, 2, 3, 6, 9, 18</li>
+          <li>7, 14, 21, 28, 35</li>
+          <li>Yes (5 × 7 = 35), No (6 doesn't divide evenly into 35)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 7: PATTERNS -->
+<section class="chapter" id="c7">
+  <div class="chapter-banner">
+    <div class="chapter-num">7</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Numbers · Big Idea</div>
+      <div class="chapter-title">Number Patterns</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">A pattern follows a <em>rule</em>. If you find the rule, you can predict any number in the sequence.</p>
+
+    <div class="example">
+      <div class="example-label">Pattern: 3, 8, 13, 18, 23...</div>
+      <p>Each number goes up by 5. Rule: <strong>"Add 5"</strong>.</p>
+      <p>Next number? 23 + 5 = <strong>28</strong></p>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Pattern: 7, 14, 21, 28, 35...</div>
+      <p>Rule: "Add 7" — the multiples of 7!</p>
+      <p>What's the 20th number? 7 × 20 = <strong>140</strong></p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Shortcut for "+N" patterns starting at N</div>
+      <p>If a pattern starts at N and adds N each time, the position-th number is just <strong>position × N</strong>. Saves a lot of counting!</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>What's the rule and the next two numbers? <span class="math">2, 6, 18, 54, ___, ___</span></li>
+        <li>A pattern starts at 9 and adds 9. What's the 10th number?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>Rule: multiply by 3. Next: 162, 486</li>
+          <li>90 (9 × 10)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="divider">Section Two · Fractions</div>
+
+<!-- CHAPTER 8: WHAT IS A FRACTION -->
+<section class="chapter" id="c8">
+  <div class="chapter-banner">
+    <div class="chapter-num">8</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Fractions · Big Idea</div>
+      <div class="chapter-title">What Is a Fraction?</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">A fraction is a way to talk about <em>parts of a whole</em>.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Fraunces, serif" font-weight="900">
+          <text x="200" y="160" text-anchor="middle" font-size="60" fill="#2C2416">3</text>
+          <line x1="170" y1="80" x2="230" y2="80" stroke="#2C2416" stroke-width="4"/>
+          <text x="200" y="70" text-anchor="middle" font-size="60" fill="#2C2416">8</text>
+
+          <text x="320" y="50" font-size="13" font-family="Nunito" font-weight="800" fill="#A8294D">numerator</text>
+          <text x="320" y="65" font-size="11" font-family="Nunito" font-weight="600" fill="#2C2416">how many parts</text>
+          <text x="320" y="78" font-size="11" font-family="Nunito" font-weight="600" fill="#2C2416">we have</text>
+          <line x1="240" y1="58" x2="310" y2="55" stroke="#A8294D" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+          <text x="320" y="115" font-size="13" font-family="Nunito" font-weight="800" fill="#A8294D">denominator</text>
+          <text x="320" y="130" font-size="11" font-family="Nunito" font-weight="600" fill="#2C2416">how many parts</text>
+          <text x="320" y="143" font-size="11" font-family="Nunito" font-weight="600" fill="#2C2416">in the whole</text>
+          <line x1="240" y1="120" x2="310" y2="120" stroke="#A8294D" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#A8294D"/>
+            </marker>
+          </defs>
+
+          <g transform="translate(40,40)">
+            <circle cx="50" cy="50" r="48" fill="white" stroke="#2C2416" stroke-width="2.5"/>
+            <path d="M 50 50 L 50 2 A 48 48 0 0 1 84 70 Z" fill="#D7456E"/>
+            <path d="M 50 50 L 84 70 A 48 48 0 0 1 50 98 Z" fill="#D7456E"/>
+            <path d="M 50 50 L 50 98 A 48 48 0 0 1 16 70 Z" fill="#D7456E"/>
+            <g stroke="#2C2416" stroke-width="2" fill="none">
+              <line x1="50" y1="2" x2="50" y2="98"/>
+              <line x1="2" y1="50" x2="98" y2="50"/>
+              <line x1="16" y1="16" x2="84" y2="84"/>
+              <line x1="84" y1="16" x2="16" y2="84"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">The bottom number is the <strong>denominator</strong> — it tells you how many equal pieces the whole is cut into. The top number is the <strong>numerator</strong> — it tells you how many of those pieces you have.</div>
+
+    <div class="example">
+      <div class="example-label">3/8 means...</div>
+      <p>"The whole is split into 8 equal parts, and we have 3 of them." Like 3 slices of an 8-slice pizza! 🍕</p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Quick memory trick</div>
+      <p><strong>D</strong>enominator is <strong>D</strong>own. Numerator is up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 9: EQUIVALENT FRACTIONS -->
+<section class="chapter" id="c9">
+  <div class="chapter-banner">
+    <div class="chapter-num">9</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Fractions · Big Idea</div>
+      <div class="chapter-title">Equivalent Fractions</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Equivalent fractions are different fractions that <em>show the same amount</em>. They look different but they're really the same!</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <rect x="20" y="30" width="120" height="60" fill="white" stroke="#2C2416" stroke-width="2.5"/>
+          <rect x="20" y="30" width="60" height="60" fill="#D7456E"/>
+          <line x1="80" y1="30" x2="80" y2="90" stroke="#2C2416" stroke-width="2"/>
+          <text x="80" y="115" text-anchor="middle" font-size="20" font-family="Fraunces" font-weight="900">1/2</text>
+
+          <text x="170" y="68" text-anchor="middle" font-size="32" font-family="Fraunces" font-weight="900" fill="#A8294D">=</text>
+
+          <rect x="200" y="30" width="120" height="60" fill="white" stroke="#2C2416" stroke-width="2.5"/>
+          <rect x="200" y="30" width="60" height="60" fill="#4FB286"/>
+          <line x1="230" y1="30" x2="230" y2="90" stroke="#2C2416" stroke-width="1.5"/>
+          <line x1="260" y1="30" x2="260" y2="90" stroke="#2C2416" stroke-width="2"/>
+          <line x1="290" y1="30" x2="290" y2="90" stroke="#2C2416" stroke-width="1.5"/>
+          <text x="260" y="115" text-anchor="middle" font-size="20" font-family="Fraunces" font-weight="900">2/4</text>
+
+          <text x="350" y="68" text-anchor="middle" font-size="32" font-family="Fraunces" font-weight="900" fill="#A8294D">=</text>
+
+          <rect x="380" y="30" width="120" height="60" fill="white" stroke="#2C2416" stroke-width="2.5"/>
+          <rect x="380" y="30" width="60" height="60" fill="#5DA9E9"/>
+          <g stroke="#2C2416" stroke-width="1.5">
+            <line x1="395" y1="30" x2="395" y2="90"/>
+            <line x1="410" y1="30" x2="410" y2="90"/>
+            <line x1="425" y1="30" x2="425" y2="90"/>
+            <line x1="440" y1="30" x2="440" y2="90" stroke-width="2"/>
+            <line x1="455" y1="30" x2="455" y2="90"/>
+            <line x1="470" y1="30" x2="470" y2="90"/>
+            <line x1="485" y1="30" x2="485" y2="90"/>
+          </g>
+          <text x="440" y="115" text-anchor="middle" font-size="20" font-family="Fraunces" font-weight="900">4/8</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">To make an equivalent fraction, multiply (or divide) the TOP and the BOTTOM by the SAME number.</div>
+
+    <div class="example">
+      <div class="example-label">Make some equivalents of 1/3</div>
+      <p>Multiply both top and bottom by 2: <span class="math">1/3 × 2/2 = 2/6</span></p>
+      <p>Multiply by 3: <span class="math">1/3 × 3/3 = 3/9</span></p>
+      <p>Multiply by 5: <span class="math">1/3 × 5/5 = 5/15</span></p>
+      <p>So 1/3 = 2/6 = 3/9 = 5/15. They're all the same amount!</p>
+    </div>
+
+    <div class="warn">
+      <div class="warn-label">Common mistake</div>
+      <p>Don't add to the top and bottom — that doesn't make an equivalent fraction! 1/2 is NOT equal to 2/3, even though we added 1 to each.</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Find a fraction equivalent to 2/5 with denominator 10.</li>
+        <li>Find a fraction equivalent to 3/4 with denominator 12.</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>4/10 (multiply both by 2)</li>
+          <li>9/12 (multiply both by 3)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 10: COMPARING FRACTIONS -->
+<section class="chapter" id="c10">
+  <div class="chapter-banner">
+    <div class="chapter-num">10</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Fractions · Big Idea</div>
+      <div class="chapter-title">Comparing Fractions</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">When fractions have <em>different bottoms</em>, you can't just compare the tops. You need a strategy!</p>
+
+    <p><strong>Strategy 1: Same denominator.</strong> Make the bottoms match by finding a common denominator.</p>
+
+    <div class="example">
+      <div class="example-label">Compare 6/8 and 7/12</div>
+      <p>Find a common denominator: 24 works for both (8 × 3 and 12 × 2).</p>
+      <p>6/8 = <strong>18/24</strong> &nbsp;&nbsp; 7/12 = <strong>14/24</strong></p>
+      <p>18/24 &gt; 14/24, so <span class="math">6/8 &gt; 7/12</span></p>
+    </div>
+
+    <p><strong>Strategy 2: Use 1/2 as a benchmark.</strong> Compare each fraction to 1/2.</p>
+
+    <div class="example">
+      <div class="example-label">Compare 3/8 and 5/9</div>
+      <p>Half of 8 is 4, so 3/8 is LESS than 1/2.</p>
+      <p>Half of 9 is 4.5, so 5/9 is MORE than 1/2.</p>
+      <p>Therefore <span class="math">3/8 &lt; 5/9</span></p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Same top? Bigger bottom = smaller fraction</div>
+      <p>1/4 vs 1/8 — both have 1 piece, but 1/8 means smaller pieces. So <span class="math">1/4 &gt; 1/8</span>.</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Which is bigger: 3/5 or 4/10?</li>
+        <li>Put in order from smallest to largest: 1/2, 3/8, 5/8</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>3/5 (= 6/10, which is more than 4/10)</li>
+          <li>3/8, 1/2 (= 4/8), 5/8</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 11: MIXED NUMBERS -->
+<section class="chapter" id="c11">
+  <div class="chapter-banner">
+    <div class="chapter-num">11</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Fractions · Big Idea</div>
+      <div class="chapter-title">Mixed Numbers &amp; Improper Fractions</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">A mixed number is a <em>whole + a fraction</em>, like 2 ½. An improper fraction has a top bigger than its bottom, like 5/2. They're two ways to say the same thing!</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <circle cx="60" cy="70" r="40" fill="#FFD23F" stroke="#2C2416" stroke-width="2.5"/>
+          <line x1="60" y1="30" x2="60" y2="110" stroke="#2C2416" stroke-width="2"/>
+          <text x="60" y="130" text-anchor="middle" font-size="14">2/2 = 1</text>
+
+          <circle cx="160" cy="70" r="40" fill="#FFD23F" stroke="#2C2416" stroke-width="2.5"/>
+          <line x1="160" y1="30" x2="160" y2="110" stroke="#2C2416" stroke-width="2"/>
+          <text x="160" y="130" text-anchor="middle" font-size="14">2/2 = 1</text>
+
+          <circle cx="260" cy="70" r="40" fill="white" stroke="#2C2416" stroke-width="2.5"/>
+          <path d="M 260 70 L 260 30 A 40 40 0 0 1 260 110 Z" fill="#FFD23F"/>
+          <line x1="260" y1="30" x2="260" y2="110" stroke="#2C2416" stroke-width="2"/>
+          <text x="260" y="130" text-anchor="middle" font-size="14">1/2</text>
+
+          <text x="380" y="60" text-anchor="middle" font-size="22" font-family="Fraunces" font-weight="900">2 1/2</text>
+          <text x="380" y="80" text-anchor="middle" font-size="14">=</text>
+          <text x="380" y="105" text-anchor="middle" font-size="22" font-family="Fraunces" font-weight="900">5/2</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">
+      <strong>Mixed → Improper:</strong> Whole × bottom + top, keep bottom.<br>
+      <strong>Improper → Mixed:</strong> Top ÷ bottom = whole; remainder ÷ bottom = fraction part.
+    </div>
+
+    <div class="example">
+      <div class="example-label">Convert 3 4/5 to an improper fraction</div>
+      <p>Whole × bottom: 3 × 5 = 15</p>
+      <p>Add the top: 15 + 4 = 19</p>
+      <p>Keep the bottom: <strong>19/5</strong></p>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Convert 11/4 to a mixed number</div>
+      <p>11 ÷ 4 = 2 remainder 3</p>
+      <p>So <strong>11/4 = 2 3/4</strong> (2 wholes and 3 quarters)</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Convert 4 2/3 to an improper fraction.</li>
+        <li>Convert 17/5 to a mixed number.</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>14/3 (4 × 3 = 12, plus 2 = 14)</li>
+          <li>3 2/5 (17 ÷ 5 = 3 R 2)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 12: ADDING/SUBTRACTING -->
+<section class="chapter" id="c12">
+  <div class="chapter-banner">
+    <div class="chapter-num">12</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Fractions · Big Idea</div>
+      <div class="chapter-title">Adding &amp; Subtracting Fractions</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">When fractions have the <em>same bottom number</em>, this is the easiest math in the world.</p>
+
+    <div class="key-idea">SAME denominator → just add or subtract the TOPS. The bottom stays the same.</div>
+
+    <div class="example">
+      <div class="example-label">Same denominator</div>
+      <p><span class="math">2/8 + 3/8 = 5/8</span> &nbsp; · &nbsp; <span class="math">7/10 − 3/10 = 4/10</span></p>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Mixed numbers (same bottom)</div>
+      <p>2 3/8 + 3 4/8</p>
+      <p>Add wholes: 2 + 3 = 5</p>
+      <p>Add fractions: 3/8 + 4/8 = 7/8</p>
+      <p>Combine: <strong>5 7/8</strong></p>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Subtracting from a whole</div>
+      <p>1 − 6/8 = ?</p>
+      <p>Rewrite 1 as 8/8. Then 8/8 − 6/8 = <strong>2/8</strong> ✓</p>
+    </div>
+
+    <div class="warn">
+      <div class="warn-label">Don't forget!</div>
+      <p>NEVER add the bottom numbers. <span class="math">2/5 + 1/5 = 3/5</span>, not 3/10!</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>1/6 + 4/6 = ?</li>
+        <li>5 2/3 + 1 2/3 = ?</li>
+        <li>1 − 3/4 = ?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>5/6</li>
+          <li>7 1/3 (the fractions add to 4/3 = 1 1/3, plus 5+1=6, total 7 1/3)</li>
+          <li>1/4 (think 4/4 − 3/4)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 13: FRACTION × WHOLE -->
+<section class="chapter" id="c13">
+  <div class="chapter-banner">
+    <div class="chapter-num">13</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Fractions · Big Idea</div>
+      <div class="chapter-title">Fraction × Whole Number</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Multiplying a fraction by a whole number is just <em>repeated addition</em>, like always.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <text x="20" y="30" font-size="14" fill="#2C2416">4 × 1/5 on a number line:</text>
+          <line x1="20" y1="60" x2="480" y2="60" stroke="#2C2416" stroke-width="2"/>
+          <g font-size="11" text-anchor="middle">
+            <line x1="20" y1="55" x2="20" y2="65" stroke="#2C2416" stroke-width="2"/>
+            <text x="20" y="78">0</text>
+            <line x1="112" y1="55" x2="112" y2="65" stroke="#2C2416" stroke-width="1"/>
+            <text x="112" y="78">1/5</text>
+            <line x1="204" y1="55" x2="204" y2="65" stroke="#2C2416" stroke-width="1"/>
+            <text x="204" y="78">2/5</text>
+            <line x1="296" y1="55" x2="296" y2="65" stroke="#2C2416" stroke-width="1"/>
+            <text x="296" y="78">3/5</text>
+            <line x1="388" y1="55" x2="388" y2="65" stroke="#2C2416" stroke-width="2"/>
+            <text x="388" y="78">4/5</text>
+            <line x1="480" y1="55" x2="480" y2="65" stroke="#2C2416" stroke-width="2"/>
+            <text x="480" y="78">1</text>
+          </g>
+          <g fill="none" stroke="#D7456E" stroke-width="2.5">
+            <path d="M 20 55 Q 66 30 112 55"/>
+            <path d="M 112 55 Q 158 30 204 55"/>
+            <path d="M 204 55 Q 250 30 296 55"/>
+            <path d="M 296 55 Q 342 30 388 55"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">n × (a/b) = (n × a) / b. Multiply the top by the whole number, keep the bottom.</div>
+
+    <div class="example">
+      <div class="example-label">Example: 6 × 2/3</div>
+      <p>= 2/3 + 2/3 + 2/3 + 2/3 + 2/3 + 2/3</p>
+      <p>= 12/3 = <strong>4</strong></p>
+      <p>Or shortcut: <span class="math">(6 × 2)/3 = 12/3 = 4</span></p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Real-life moment</div>
+      <p>If 12 presents each need 5/6 yard of ribbon, total ribbon = 12 × 5/6 = 60/6 = <strong>10 yards</strong>.</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>5 × 2/7 = ?</li>
+        <li>3 × 4/5 = ? (keep as a fraction)</li>
+        <li>If a recipe uses 1/4 cup per batch, how much for 8 batches?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>10/7 (or 1 3/7)</li>
+          <li>12/5 (or 2 2/5)</li>
+          <li>2 cups (8 × 1/4 = 8/4 = 2)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 14: DECIMALS -->
+<section class="chapter" id="c14">
+  <div class="chapter-banner">
+    <div class="chapter-num">14</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Fractions · Big Idea</div>
+      <div class="chapter-title">Decimals &amp; Fractions</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Decimals are just another way to write fractions — specifically, fractions with denominators of 10, 100, 1000, etc.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Fraunces" font-weight="900">
+          <rect x="20" y="30" width="200" height="80" fill="white" stroke="#2C2416" stroke-width="2.5"/>
+          <g fill="#5DA9E9">
+            <rect x="20" y="30" width="20" height="80"/>
+            <rect x="40" y="30" width="20" height="80"/>
+            <rect x="60" y="30" width="20" height="80"/>
+            <rect x="80" y="30" width="20" height="80"/>
+            <rect x="100" y="30" width="20" height="80"/>
+            <rect x="120" y="30" width="20" height="80"/>
+            <rect x="140" y="30" width="20" height="80"/>
+          </g>
+          <g stroke="#2C2416" stroke-width="1.5">
+            <line x1="40" y1="30" x2="40" y2="110"/>
+            <line x1="60" y1="30" x2="60" y2="110"/>
+            <line x1="80" y1="30" x2="80" y2="110"/>
+            <line x1="100" y1="30" x2="100" y2="110"/>
+            <line x1="120" y1="30" x2="120" y2="110"/>
+            <line x1="140" y1="30" x2="140" y2="110"/>
+            <line x1="160" y1="30" x2="160" y2="110"/>
+            <line x1="180" y1="30" x2="180" y2="110"/>
+            <line x1="200" y1="30" x2="200" y2="110"/>
+          </g>
+          <text x="120" y="130" text-anchor="middle" font-size="14" font-family="Nunito" font-weight="700">7 of 10 parts shaded</text>
+
+          <text x="280" y="60" font-size="32" fill="#A8294D">7/10</text>
+          <text x="280" y="80" font-size="14" font-family="Nunito" font-weight="700" fill="#2C2416">=</text>
+          <text x="280" y="105" font-size="32" fill="#A8294D">0.7</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">
+      <strong>0.7</strong> = 7/10 (seven tenths)<br>
+      <strong>0.07</strong> = 7/100 (seven hundredths)<br>
+      <strong>0.5 = 5/10 = 1/2</strong>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Switching back and forth</div>
+      <p>3/10 = <strong>0.3</strong> &nbsp; · &nbsp; 25/100 = <strong>0.25</strong> &nbsp; · &nbsp; 1/4 = 25/100 = <strong>0.25</strong></p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Money helps!</div>
+      <p>Decimals work just like dollars and cents. $0.75 = 75/100 of a dollar = 3/4 of a dollar.</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Write 4/10 as a decimal.</li>
+        <li>Write 0.6 as a fraction.</li>
+        <li>Which is bigger: 0.5 or 0.45?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>0.4</li>
+          <li>6/10 (or 3/5)</li>
+          <li>0.5 (= 0.50, which is more than 0.45)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="divider">Section Three · Geometry</div>
+
+<!-- CHAPTER 15: LINES & ANGLES -->
+<section class="chapter" id="c15">
+  <div class="chapter-banner">
+    <div class="chapter-num">15</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Geometry · Big Idea</div>
+      <div class="chapter-title">Lines &amp; Angles</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">When two lines meet, they make an <em>angle</em>. Angles are measured in <em>degrees</em> (°).</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <g transform="translate(80,110)">
+            <line x1="0" y1="0" x2="60" y2="0" stroke="#2C2416" stroke-width="3"/>
+            <line x1="0" y1="0" x2="55" y2="-40" stroke="#2C2416" stroke-width="3"/>
+            <path d="M 25 0 A 25 25 0 0 0 23 -17" fill="none" stroke="#D7456E" stroke-width="2"/>
+          </g>
+          <text x="80" y="155" text-anchor="middle" font-size="15" fill="#A8294D" font-weight="900">ACUTE</text>
+          <text x="80" y="175" text-anchor="middle" font-size="11">less than 90°</text>
+
+          <g transform="translate(220,110)">
+            <line x1="0" y1="0" x2="60" y2="0" stroke="#2C2416" stroke-width="3"/>
+            <line x1="0" y1="0" x2="0" y2="-60" stroke="#2C2416" stroke-width="3"/>
+            <rect x="0" y="-12" width="12" height="12" fill="none" stroke="#4FB286" stroke-width="2"/>
+          </g>
+          <text x="220" y="155" text-anchor="middle" font-size="15" fill="#4FB286" font-weight="900">RIGHT</text>
+          <text x="220" y="175" text-anchor="middle" font-size="11">exactly 90°</text>
+
+          <g transform="translate(360,110)">
+            <line x1="0" y1="0" x2="60" y2="0" stroke="#2C2416" stroke-width="3"/>
+            <line x1="0" y1="0" x2="-50" y2="-30" stroke="#2C2416" stroke-width="3"/>
+            <path d="M 25 0 A 25 25 0 0 0 -22 -13" fill="none" stroke="#5DA9E9" stroke-width="2"/>
+          </g>
+          <text x="360" y="155" text-anchor="middle" font-size="15" fill="#5DA9E9" font-weight="900">OBTUSE</text>
+          <text x="360" y="175" text-anchor="middle" font-size="11">more than 90°, less than 180°</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">A full circle = <strong>360°</strong>. A straight line = <strong>180°</strong>. A right angle (corner of paper) = <strong>90°</strong>.</div>
+
+    <div class="example">
+      <div class="example-label">Adding angles</div>
+      <p>If ∠AOB = 40°, ∠BOC = 60°, and ∠COD = 20°, then ∠AOD = 40 + 60 + 20 = <strong>120°</strong>. Angles add up just like numbers!</p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Spotting acute angles</div>
+      <p>Compare the angle to the corner of a piece of paper. If it looks NARROWER, it's acute. WIDER means obtuse.</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>Is a 75° angle acute, right, or obtuse?</li>
+        <li>If two angles add to make a straight line, and one is 35°, what's the other?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>Acute (less than 90°)</li>
+          <li>145° (180 − 35)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 16: TRIANGLES -->
+<section class="chapter" id="c16">
+  <div class="chapter-banner">
+    <div class="chapter-num">16</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Geometry · Big Idea</div>
+      <div class="chapter-title">Triangles</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Triangles always have <em>three sides</em>, but they come in different shapes. We name them by their <em>biggest angle</em>.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <g transform="translate(80,90)">
+            <polygon points="0,40 -40,-30 40,-30" fill="#FFD23F" stroke="#2C2416" stroke-width="2.5"/>
+            <text x="0" y="-10" text-anchor="middle" font-size="11">60°</text>
+          </g>
+          <text x="80" y="160" text-anchor="middle" font-size="14" fill="#A8294D" font-weight="900">ACUTE</text>
+          <text x="80" y="175" text-anchor="middle" font-size="10">all angles &lt; 90°</text>
+
+          <g transform="translate(250,90)">
+            <polygon points="-30,40 -30,-40 40,40" fill="#4FB286" stroke="#2C2416" stroke-width="2.5"/>
+            <rect x="-30" y="28" width="12" height="12" fill="none" stroke="#2C2416" stroke-width="1.5"/>
+          </g>
+          <text x="250" y="160" text-anchor="middle" font-size="14" fill="#4FB286" font-weight="900">RIGHT</text>
+          <text x="250" y="175" text-anchor="middle" font-size="10">one 90° angle</text>
+
+          <g transform="translate(420,90)">
+            <polygon points="-50,30 50,30 -10,-20" fill="#5DA9E9" stroke="#2C2416" stroke-width="2.5"/>
+          </g>
+          <text x="420" y="160" text-anchor="middle" font-size="14" fill="#5DA9E9" font-weight="900">OBTUSE</text>
+          <text x="420" y="175" text-anchor="middle" font-size="10">one angle &gt; 90°</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">All three angles of a triangle ALWAYS add up to <strong>180°</strong>. No exceptions!</div>
+
+    <div class="example">
+      <div class="example-label">Classify by angles</div>
+      <p>30°, 60°, 90° → has a right angle → <strong>right triangle</strong></p>
+      <p>60°, 60°, 60° → all under 90° → <strong>acute triangle</strong></p>
+      <p>30°, 40°, 110° → one is over 90° → <strong>obtuse triangle</strong></p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Quick check</div>
+      <p>Always make sure your three angles add to 180°. If they don't, something's wrong!</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>A triangle has angles 45°, 45°, and ___. What's the missing angle?</li>
+        <li>Is a triangle with angles 70°, 80°, 30° acute, right, or obtuse?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>90° (it adds to 180)</li>
+          <li>Acute (all three are less than 90°)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 17: QUADRILATERALS -->
+<section class="chapter" id="c17">
+  <div class="chapter-banner">
+    <div class="chapter-num">17</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Geometry · Big Idea</div>
+      <div class="chapter-title">Quadrilaterals (4-sided Shapes)</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Quadrilaterals are any 4-sided shape. They form a <em>family tree</em> — some shapes are special types of others!</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <rect x="180" y="20" width="140" height="40" rx="8" fill="#FFD23F" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="250" y="46" text-anchor="middle" font-size="14">QUADRILATERAL</text>
+
+          <line x1="250" y1="60" x2="250" y2="80" stroke="#2C2416" stroke-width="2"/>
+
+          <rect x="180" y="80" width="140" height="40" rx="8" fill="#F58A3D" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="250" y="106" text-anchor="middle" font-size="14" fill="white">PARALLELOGRAM</text>
+
+          <line x1="250" y1="120" x2="250" y2="140" stroke="#2C2416" stroke-width="2"/>
+          <line x1="150" y1="135" x2="350" y2="135" stroke="#2C2416" stroke-width="2"/>
+          <line x1="150" y1="135" x2="150" y2="155" stroke="#2C2416" stroke-width="2"/>
+          <line x1="350" y1="135" x2="350" y2="155" stroke="#2C2416" stroke-width="2"/>
+
+          <rect x="80" y="155" width="140" height="40" rx="8" fill="#5DA9E9" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="150" y="181" text-anchor="middle" font-size="14" fill="white">RECTANGLE</text>
+
+          <rect x="280" y="155" width="140" height="40" rx="8" fill="#D7456E" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="350" y="181" text-anchor="middle" font-size="14" fill="white">RHOMBUS</text>
+
+          <line x1="150" y1="195" x2="150" y2="225" stroke="#2C2416" stroke-width="2"/>
+          <line x1="350" y1="195" x2="350" y2="225" stroke="#2C2416" stroke-width="2"/>
+          <line x1="150" y1="225" x2="350" y2="225" stroke="#2C2416" stroke-width="2"/>
+          <line x1="250" y1="225" x2="250" y2="240" stroke="#2C2416" stroke-width="2"/>
+
+          <rect x="180" y="240" width="140" height="40" rx="8" fill="#4FB286" stroke="#2C2416" stroke-width="2.5"/>
+          <text x="250" y="266" text-anchor="middle" font-size="14" fill="white">SQUARE</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">A <strong>square</strong> is a special <strong>rectangle</strong>, which is a special <strong>parallelogram</strong>, which is a special <strong>quadrilateral</strong>. Going DOWN the tree adds rules.</div>
+
+    <p><strong>Quick definitions:</strong></p>
+    <ul>
+      <li><strong>Parallelogram:</strong> 2 pairs of parallel sides</li>
+      <li><strong>Rectangle:</strong> parallelogram with 4 right angles</li>
+      <li><strong>Rhombus:</strong> parallelogram with 4 equal sides</li>
+      <li><strong>Square:</strong> both rectangle AND rhombus (4 right angles AND 4 equal sides)</li>
+      <li><strong>Trapezoid:</strong> a quadrilateral with at least one pair of parallel sides</li>
+    </ul>
+
+    <div class="warn">
+      <div class="warn-label">Brain twister</div>
+      <p>A "diamond" (tilted square) is STILL a square! And a square is STILL a rectangle. Squares meet ALL the rules of rectangles AND rhombuses.</p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Polygon names by number of sides</div>
+      <p>3 = triangle · <strong>4 = quadrilateral</strong> · <strong>5 = pentagon</strong> · 6 = hexagon · 7 = heptagon · 8 = octagon</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 18: SYMMETRY -->
+<section class="chapter" id="c18">
+  <div class="chapter-banner">
+    <div class="chapter-num">18</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Geometry · Big Idea</div>
+      <div class="chapter-title">Lines of Symmetry</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">A line of symmetry is a line you could fold a shape on so <em>both halves match exactly</em>.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <g transform="translate(80,90)">
+            <path d="M 0 -20 C -20 -50, -55 -50, -55 -15 C -55 10, 0 50, 0 50 C 0 50, 55 10, 55 -15 C 55 -50, 20 -50, 0 -20 Z" fill="#D7456E" stroke="#2C2416" stroke-width="2.5"/>
+            <line x1="0" y1="-55" x2="0" y2="60" stroke="#2C2416" stroke-width="2" stroke-dasharray="5,3"/>
+          </g>
+          <text x="80" y="170" text-anchor="middle" font-size="13">heart · 1 line</text>
+
+          <g transform="translate(250,90)">
+            <rect x="-40" y="-40" width="80" height="80" fill="#FFD23F" stroke="#2C2416" stroke-width="2.5"/>
+            <line x1="0" y1="-50" x2="0" y2="50" stroke="#2C2416" stroke-width="2" stroke-dasharray="5,3"/>
+            <line x1="-50" y1="0" x2="50" y2="0" stroke="#2C2416" stroke-width="2" stroke-dasharray="5,3"/>
+            <line x1="-50" y1="-50" x2="50" y2="50" stroke="#2C2416" stroke-width="2" stroke-dasharray="5,3"/>
+            <line x1="-50" y1="50" x2="50" y2="-50" stroke="#2C2416" stroke-width="2" stroke-dasharray="5,3"/>
+          </g>
+          <text x="250" y="170" text-anchor="middle" font-size="13">square · 4 lines</text>
+
+          <g transform="translate(420,90)">
+            <polygon points="-40,30 50,40 -10,-40" fill="#5DA9E9" stroke="#2C2416" stroke-width="2.5"/>
+          </g>
+          <text x="420" y="170" text-anchor="middle" font-size="13">scalene · 0 lines</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">Imagine folding the shape on the line. If both halves overlap PERFECTLY, it's a line of symmetry!</div>
+
+    <p><strong>Common lines of symmetry:</strong></p>
+    <ul>
+      <li><strong>Square:</strong> 4 lines (vertical, horizontal, both diagonals)</li>
+      <li><strong>Rectangle (not square):</strong> 2 lines (vertical and horizontal — NOT diagonals!)</li>
+      <li><strong>Equilateral triangle:</strong> 3 lines</li>
+      <li><strong>Regular hexagon:</strong> 6 lines</li>
+      <li><strong>Circle:</strong> infinite lines</li>
+      <li><strong>Letter A, M, T, U, V, W, Y:</strong> 1 line each (vertical)</li>
+      <li><strong>Letter H, I, O, X:</strong> 2 or more lines</li>
+    </ul>
+
+    <div class="warn">
+      <div class="warn-label">Common mistake!</div>
+      <p>The diagonal of a (non-square) rectangle is NOT a line of symmetry. Try folding a regular piece of paper diagonally — the corners don't match up!</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>How many lines of symmetry does the letter <strong>H</strong> have?</li>
+        <li>Does the letter <strong>F</strong> have any lines of symmetry?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>2 (one horizontal, one vertical)</li>
+          <li>No, none!</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="divider">Section Four · Measurement</div>
+
+<!-- CHAPTER 19: AREA & PERIMETER -->
+<section class="chapter" id="c19">
+  <div class="chapter-banner">
+    <div class="chapter-num">19</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Measurement · Big Idea</div>
+      <div class="chapter-title">Area &amp; Perimeter</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Area is how much SPACE is inside a shape. Perimeter is the distance AROUND it.</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <rect x="80" y="50" width="160" height="80" fill="#FFD23F" stroke="#2C2416" stroke-width="3"/>
+          <g stroke="#2C2416" stroke-width="0.5">
+            <line x1="100" y1="50" x2="100" y2="130"/>
+            <line x1="120" y1="50" x2="120" y2="130"/>
+            <line x1="140" y1="50" x2="140" y2="130"/>
+            <line x1="160" y1="50" x2="160" y2="130"/>
+            <line x1="180" y1="50" x2="180" y2="130"/>
+            <line x1="200" y1="50" x2="200" y2="130"/>
+            <line x1="220" y1="50" x2="220" y2="130"/>
+            <line x1="80" y1="70" x2="240" y2="70"/>
+            <line x1="80" y1="90" x2="240" y2="90"/>
+            <line x1="80" y1="110" x2="240" y2="110"/>
+          </g>
+          <text x="160" y="40" text-anchor="middle" font-size="14">10 inches</text>
+          <text x="255" y="95" font-size="14">4 in</text>
+
+          <text x="40" y="170" font-size="13" fill="#A8294D" font-weight="900">PERIMETER</text>
+          <text x="40" y="188" font-size="11">trace the outside</text>
+          <text x="40" y="200" font-size="11">10 + 4 + 10 + 4 = 28 in</text>
+
+          <text x="290" y="170" font-size="13" fill="#A8294D" font-weight="900">AREA</text>
+          <text x="290" y="188" font-size="11">count the squares inside</text>
+          <text x="290" y="200" font-size="11">10 × 4 = 40 sq in</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">
+      <strong>PERIMETER</strong> = add ALL the sides. Measured in regular units (inches, feet).<br>
+      <strong>AREA</strong> = length × width (for rectangles). Measured in <strong>SQUARE</strong> units (sq in, sq ft).
+    </div>
+
+    <div class="example">
+      <div class="example-label">Working backwards</div>
+      <p>"A poster has area 6 sq ft. Its length is 3 ft. What's the perimeter?"</p>
+      <p>Find width: 6 ÷ 3 = <strong>2 ft</strong></p>
+      <p>Perimeter: 3 + 2 + 3 + 2 = <strong>10 ft</strong></p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Same area, different shapes</div>
+      <p>10 × 4 and 8 × 5 both have area 40 sq in! But the perimeters are different (28 vs 26). Lots of rectangles can share the same area.</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>A garden is 12 ft long and 5 ft wide. Find its area and perimeter.</li>
+        <li>A square has perimeter 20 cm. What's the side length? What's the area?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>Area: 60 sq ft &nbsp;|&nbsp; Perimeter: 34 ft</li>
+          <li>Side: 5 cm (20 ÷ 4) &nbsp;|&nbsp; Area: 25 sq cm</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 20: UNITS -->
+<section class="chapter" id="c20">
+  <div class="chapter-banner">
+    <div class="chapter-num">20</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Measurement · Big Idea</div>
+      <div class="chapter-title">Units &amp; Conversions</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Different ways to measure the same thing. To convert, you need to know the <em>relationship</em> between units.</p>
+
+    <p><strong>Length:</strong></p>
+    <ul>
+      <li>1 foot = 12 inches</li>
+      <li>1 yard = 3 feet = 36 inches</li>
+      <li>1 mile = 5,280 feet</li>
+      <li>1 meter = 100 centimeters</li>
+      <li>1 kilometer = 1,000 meters</li>
+    </ul>
+
+    <p><strong>Weight:</strong></p>
+    <ul>
+      <li>1 pound = 16 ounces</li>
+      <li>1 kilogram = 1,000 grams</li>
+    </ul>
+
+    <p><strong>Time:</strong></p>
+    <ul>
+      <li>1 minute = 60 seconds</li>
+      <li>1 hour = 60 minutes</li>
+      <li>1 day = 24 hours</li>
+      <li>1 week = 7 days</li>
+      <li>1 year = 365 days (366 in a leap year)</li>
+    </ul>
+
+    <p><strong>Volume:</strong></p>
+    <ul>
+      <li>1 cup = 8 fluid ounces</li>
+      <li>1 pint = 2 cups</li>
+      <li>1 quart = 2 pints = 4 cups</li>
+      <li>1 gallon = 4 quarts = 16 cups</li>
+      <li>1 liter = 1,000 milliliters</li>
+    </ul>
+
+    <div class="key-idea">Going from BIGGER unit to SMALLER unit → MULTIPLY. Going from SMALLER to BIGGER → DIVIDE.</div>
+
+    <div class="example">
+      <div class="example-label">Convert 4 feet to inches</div>
+      <p>Feet → inches is BIG → small, so multiply.</p>
+      <p>4 × 12 = <strong>48 inches</strong></p>
+    </div>
+
+    <div class="example">
+      <div class="example-label">Convert 240 minutes to hours</div>
+      <p>Minutes → hours is small → BIG, so divide.</p>
+      <p>240 ÷ 60 = <strong>4 hours</strong></p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <ol>
+        <li>How many ounces in 3 pounds?</li>
+        <li>How many cups in 2 gallons?</li>
+        <li>How many minutes in 5 hours?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>48 oz (3 × 16)</li>
+          <li>32 cups (2 × 16)</li>
+          <li>300 min (5 × 60)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="divider">Section Five · Data</div>
+
+<!-- CHAPTER 21: LINE PLOTS -->
+<section class="chapter" id="c21">
+  <div class="chapter-banner">
+    <div class="chapter-num">21</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Data · Big Idea</div>
+      <div class="chapter-title">Line Plots</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">A line plot uses Xs above a number line to show data. Each X is one piece of data, and you can stack them up!</p>
+
+    <div class="visual">
+      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Nunito" font-weight="700">
+          <line x1="60" y1="120" x2="440" y2="120" stroke="#2C2416" stroke-width="2.5"/>
+          <polygon points="55,120 60,115 60,125" fill="#2C2416"/>
+          <polygon points="445,120 440,115 440,125" fill="#2C2416"/>
+
+          <g text-anchor="middle" font-size="14" font-family="Fraunces" font-weight="900">
+            <line x1="100" y1="115" x2="100" y2="125" stroke="#2C2416" stroke-width="2"/>
+            <text x="100" y="145">0</text>
+            <line x1="180" y1="115" x2="180" y2="125" stroke="#2C2416" stroke-width="2"/>
+            <text x="180" y="145">1/4</text>
+            <line x1="260" y1="115" x2="260" y2="125" stroke="#2C2416" stroke-width="2"/>
+            <text x="260" y="145">2/4</text>
+            <line x1="340" y1="115" x2="340" y2="125" stroke="#2C2416" stroke-width="2"/>
+            <text x="340" y="145">3/4</text>
+            <line x1="420" y1="115" x2="420" y2="125" stroke="#2C2416" stroke-width="2"/>
+            <text x="420" y="145">1</text>
+          </g>
+
+          <g font-size="22" font-weight="900" text-anchor="middle" fill="#D7456E">
+            <text x="180" y="112">×</text>
+            <text x="260" y="112">×</text>
+            <text x="260" y="92">×</text>
+            <text x="340" y="112">×</text>
+            <text x="340" y="92">×</text>
+          </g>
+
+          <text x="250" y="175" text-anchor="middle" font-size="13">Hours practiced (one X = one day)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="key-idea">To find the TOTAL: count Xs at each spot, multiply by that spot's value, then add it all up!</div>
+
+    <div class="example">
+      <div class="example-label">Total hours from the plot above</div>
+      <p>1 × (1/4) + 2 × (2/4) + 2 × (3/4)</p>
+      <p>= 1/4 + 4/4 + 6/4</p>
+      <p>= <strong>11/4 hours</strong> total</p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Watch for what's being asked</div>
+      <p>Sometimes you're asked the total, sometimes the most common value (mode), sometimes the difference between biggest and smallest. Read carefully!</p>
+    </div>
+
+    <div class="try-it">
+      <div class="try-it-label">Try It Yourself</div>
+      <p>A line plot shows the lengths of pencils:</p>
+      <ul>
+        <li>3 Xs at 4 inches</li>
+        <li>2 Xs at 5 inches</li>
+        <li>1 X at 6 inches</li>
+      </ul>
+      <ol>
+        <li>How many pencils total?</li>
+        <li>What's the most common length?</li>
+      </ol>
+      <details>
+        <summary>See the answers</summary>
+        <ol>
+          <li>6 pencils (3 + 2 + 1)</li>
+          <li>4 inches (the spot with the most Xs)</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="divider">Section Six · Problem Solving</div>
+
+<!-- CHAPTER 22: WORD PROBLEMS -->
+<section class="chapter" id="c22">
+  <div class="chapter-banner">
+    <div class="chapter-num">22</div>
+    <div class="chapter-title-block">
+      <div class="chapter-category">Strategy · Big Idea</div>
+      <div class="chapter-title">Word Problem Strategy</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+    <p class="lead">Word problems aren't tricky if you slow down and use a <em>game plan</em>.</p>
+
+    <div class="key-idea">The 4-Step Plan: <strong>READ → UNDERLINE → PLAN → CHECK</strong></div>
+
+    <p><strong>1. READ the problem twice.</strong> The first time to understand the story. The second time to find the math.</p>
+
+    <p><strong>2. UNDERLINE the question.</strong> What is the problem actually asking? Sometimes there's a lot of extra info!</p>
+
+    <p><strong>3. PLAN your steps.</strong> Decide what operation(s) you need:</p>
+    <ul>
+      <li>"In all" / "total" / "altogether" → add or multiply</li>
+      <li>"Difference" / "left" / "more than" / "fewer" → subtract</li>
+      <li>"Each" / "per" / "split equally" → divide or multiply</li>
+      <li>"Times as many" / "times as much" → multiply</li>
+    </ul>
+
+    <p><strong>4. CHECK your answer.</strong> Does it make sense? Estimate to see if you're in the right ballpark.</p>
+
+    <div class="example">
+      <div class="example-label">Example walkthrough</div>
+      <p><em>"Marisol bought 4 tacos for $4 each, 9 tamales for $3 each, and a horchata for $3. She paid with a $50 bill. How much change should she get?"</em></p>
+      <ol>
+        <li>READ — story about lunch and change.</li>
+        <li>UNDERLINE — "How much change?"</li>
+        <li>PLAN — Multiply for each item, add total cost, then subtract from $50.</li>
+        <li>SOLVE: $16 + $27 + $3 = $46. $50 − $46 = <strong>$4</strong></li>
+        <li>CHECK — A few dollars in change makes sense for a $50 bill!</li>
+      </ol>
+    </div>
+
+    <div class="warn">
+      <div class="warn-label">Watch for distractor info!</div>
+      <p>Sometimes word problems include extra numbers you don't need. If a problem says "Erika has 6 postcards. Tanya has twice as many. Tanya has 4 times as many as Nathan. How many does Tanya have?" — the Nathan info isn't needed. Tanya = 12!</p>
+    </div>
+
+    <div class="tip">
+      <div class="tip-label">Pro tip: Show your work</div>
+      <p>Even if you can do it in your head, writing it down catches mistakes AND helps you get partial credit if your answer is off!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section class="cheatsheet">
+  <h2>Quick Reference Cheat Sheet</h2>
+  <p>The most useful facts to memorize</p>
+
+  <div class="cs-grid">
+    <div class="cs-card">
+      <div class="cs-card-title">Rounding</div>
+      <p>5 or more, raise the score. 4 or less, let it rest.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Place Value</div>
+      <p>Each place is 10× the place to its right.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Triangles</div>
+      <p>Angles always add to 180°.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Circles</div>
+      <p>A full turn = 360°. Half = 180°. Quarter = 90°.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Equivalent Fractions</div>
+      <p>Multiply (or divide) top AND bottom by the same number.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Same Denominator</div>
+      <p>To add/subtract, just work with the tops. Bottom stays.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Fraction × Whole</div>
+      <p>Multiply top by the whole number. Keep the bottom.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Area of Rectangle</div>
+      <p>length × width (in SQUARE units!)</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Perimeter</div>
+      <p>Add up ALL the sides.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Time Conversions</div>
+      <p>60 sec = 1 min. 60 min = 1 hr. 24 hr = 1 day.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Length</div>
+      <p>12 in = 1 ft. 3 ft = 1 yd. 5,280 ft = 1 mile.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-card-title">Word Problem Plan</div>
+      <p>READ → UNDERLINE → PLAN → CHECK.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-stars">✦ ✦ ✦</div>
+  <h2>Math is your superpower!</h2>
+  <p>Come back to this handbook anytime you need a refresher. The more you practice, the more you'll surprise yourself with what you can do. 💛</p>
+</div>
+
+</div>
+
+</body>
+</html>
